@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#eff4ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#dce9ff",
+                    "background": "#f8f9ff",
+                    "on-tertiary-container": "#fff3ee",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary-container": "#217128",
+                    "inverse-primary": "#a7c8ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "primary": "#0058a7",
+                    "on-primary-fixed-variant": "#004788",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#414753",
+                    "on-primary-container": "#f3f5ff",
+                    "secondary-fixed": "#a3f69c",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary": "#1b6d24",
+                    "secondary-fixed-dim": "#88d982",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "primary-fixed": "#d5e3ff",
+                    "on-tertiary-fixed-variant": "#773300",
+                    "surface-dim": "#cbdbf5",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "primary-container": "#0070d2",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#002204",
+                    "secondary-container": "#a0f399",
+                    "surface-container": "#e5eeff",
+                    "surface-tint": "#005eb2",
+                    "on-secondary-fixed-variant": "#005312",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-fixed": "#331200",
+                    "outline-variant": "#c1c6d5",
+                    "outline": "#717784",
+                    "on-primary-fixed": "#001b3b",
+                    "tertiary": "#924000",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb68e",
+                    "on-surface": "#0b1c30",
+                    "tertiary-container": "#b85200",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "12px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "margin-tablet": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-none">
+<div class="flex justify-between items-center h-14 px-6 max-w-full">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="Close up of a professional user profile avatar in a minimalist circle frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqVPILz5MSA6T8nFXJoW4RHsLYndnorMMIihFV4bfQPKdw_JKCp5qa32BMMHQUIxfnnN7YqdJtVgDciXMIr1elTUw2M4PVl5xPyr1QAfu8JYN9Dq7lm57VhSyujXuvvGROh8OmtmswuT7CNy3fXkEcPn8f5nB1TDs86T64YJBiPL7vSql6vIV_Tot5yx2d_wQCvPDd5WIZ_Ee0Pfnysrw5QTNSM9o3JIVHJPezj5jHc1DN3np6rpdHcZExyvu1ApHVtAGm42vSRvs2"/>
+</div>
+<h1 class="text-lg font-bold text-blue-700 dark:text-blue-400 font-sans tracking-tight">KiotPro POS</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 p-2 rounded-lg transition-colors">search</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 p-2 rounded-lg transition-colors">notifications</button>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 md:px-lg max-w-7xl mx-auto space-y-lg">
+<!-- Summary Cards Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Today's Revenue -->
+<div class="bg-white border border-outline-variant p-md rounded-xl flex flex-col gap-xs transition-opacity active:opacity-80">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline">Today's Revenue</span>
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md text-on-background">$12,450.00</span>
+<span class="font-label-md text-label-md text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">vs yesterday: $11,120</p>
+</div>
+<!-- Number of Orders -->
+<div class="bg-white border border-outline-variant p-md rounded-xl flex flex-col gap-xs transition-opacity active:opacity-80">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline">Number of Orders</span>
+<span class="material-symbols-outlined text-primary" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md text-on-background">142</span>
+<span class="font-label-md text-label-md text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full">+5%</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Average ticket: $87.60</p>
+</div>
+<!-- Total Debt -->
+<div class="bg-white border border-outline-variant p-md rounded-xl flex flex-col gap-xs transition-opacity active:opacity-80">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline">Total Debt</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md text-on-background">$3,120.50</span>
+<span class="font-label-md text-label-md text-on-error-container bg-error-container px-2 py-0.5 rounded-full">-2%</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Pending from 12 customers</p>
+</div>
+</section>
+<!-- Sales Trend Chart Section -->
+<section class="bg-white border border-outline-variant p-lg rounded-xl">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h2 class="font-title-sm text-title-sm text-on-background">Sales Trend</h2>
+<p class="font-body-sm text-body-sm text-outline">Last 7 days performance</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-3 py-1 font-label-md text-label-md text-primary bg-primary-fixed rounded-lg">Revenue</button>
+<button class="px-3 py-1 font-label-md text-label-md text-outline hover:bg-surface-container transition-colors rounded-lg">Orders</button>
+</div>
+</div>
+<!-- Pseudo Chart -->
+<div class="h-64 w-full flex items-end justify-between gap-gutter px-2 border-b border-outline-variant">
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container transition-colors rounded-t-lg h-[40%]"></div>
+<span class="font-label-md text-label-md text-outline">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container transition-colors rounded-t-lg h-[55%]"></div>
+<span class="font-label-md text-label-md text-outline">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container transition-colors rounded-t-lg h-[45%]"></div>
+<span class="font-label-md text-label-md text-outline">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container transition-colors rounded-t-lg h-[75%]"></div>
+<span class="font-label-md text-label-md text-outline">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container hover:bg-primary-fixed-dim transition-colors rounded-t-lg h-[95%]"></div>
+<span class="font-label-md text-label-md text-primary font-bold">Fri</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container transition-colors rounded-t-lg h-[60%]"></div>
+<span class="font-label-md text-label-md text-outline">Sat</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container transition-colors rounded-t-lg h-[50%]"></div>
+<span class="font-label-md text-label-md text-outline">Sun</span>
+</div>
+</div>
+</section>
+<!-- Bottom Lists Section: Bento Grid Pattern -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Top Selling Products -->
+<div class="bg-white border border-outline-variant p-lg rounded-xl">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-title-sm text-title-sm text-on-background">Top Selling Products</h2>
+<span class="material-symbols-outlined text-outline" data-icon="trending_up">trending_up</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-sm hover:bg-surface-container rounded-lg transition-colors border-b border-surface-container-high last:border-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden">
+<img alt="Coffee" data-alt="Artistic close-up of a premium roasted coffee bag with elegant typography on a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYiX-tUgCdJGqvQ2Gq78lwp_rheG1BDUTIbloxAvdUDYz8j2CjSmLpss2RR9dCTkz_BCSTU5bFXK69MZZNwHv0gQ5wA-bQfo9e6Gz8DSAvSZMS8Er2lXnawwyAnO3eiKGyXxSFjbMpmySm3a6u5k3qs6eAAJ1Zex3HTkKI_0FMrB-HGI1nkW0S2rXIc0MWjbqEraXUCiDZFRvXi69lUDlJboGTa8nr0WgTq-A0qggP08Due2Kj5uNjS7PEhzUuY4VJKIosukBSn3u2"/>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background">Premium Arabica Blend</p>
+<p class="font-label-md text-label-md text-outline">84 units sold</p>
+</div>
+</div>
+<span class="font-data-mono text-data-mono text-on-primary-fixed-variant">$1,260.00</span>
+</div>
+<div class="flex items-center justify-between p-sm hover:bg-surface-container rounded-lg transition-colors border-b border-surface-container-high last:border-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden">
+<img alt="Croissant" data-alt="Freshly baked golden buttery croissant on a ceramic plate with soft window lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcST3UWbIUyBKzQ7xf-BaanBOdF7eVFxk-_lTiUevi5oIYrKBRGMUzSPu21iljK5iOmv-SZiN05w6lRQGw3a65YuYHOpJLsZYBzROQAUjouy0ugssm8dfrEIPImgdEfPQbk4ct9zfQGDXf7pMzC4r7idjKpbCZKepPrCKcE-oLHj1ozyAlf7RcJmZbIUz-oplkxcrJe9B_kswtkfGO7Av9TFDG04qWWSahkPjsf6DjXlk-RMFYEWmJHWjF4Ep4uW-q8MUfa-4HjIqJ"/>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background">Almond Croissant</p>
+<p class="font-label-md text-label-md text-outline">62 units sold</p>
+</div>
+</div>
+<span class="font-data-mono text-data-mono text-on-primary-fixed-variant">$310.00</span>
+</div>
+<div class="flex items-center justify-between p-sm hover:bg-surface-container rounded-lg transition-colors border-b border-surface-container-high last:border-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden">
+<img alt="Matcha" data-alt="Iced matcha latte with layers of green and white milk in a tall glass on a clean surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlL4XpGyw_KgZ2ZVbCbvEWz8tYjey1C5eaqN6Ap_HPN3Lu4uZ_CjtcZ7wVjJJ18ITrbP2lZZVe1bKtfXB5B0E-kCbZSpf3XPCl7lTO_9jf4YfApxh78AuexQ3Zk4My2HU0zolDsgRhMBCNjODLq9qxWIJaNRQ5L7Ts7ObODTHFjVjDlAg6IPO3R60yxlm07IUKLeIpYBsQTjuaKxRggkwozf8ausJz7A9P7p6GlleD8Qv98sWbAjDqyPdUbNjRolwkgWp6sGAlxGOm"/>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background">Iced Matcha Latte</p>
+<p class="font-label-md text-label-md text-outline">58 units sold</p>
+</div>
+</div>
+<span class="font-data-mono text-data-mono text-on-primary-fixed-variant">$290.00</span>
+</div>
+</div>
+</div>
+<!-- Low Stock Materials Alerts -->
+<div class="bg-white border border-outline-variant p-lg rounded-xl">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-title-sm text-title-sm text-on-background">Low Stock Alerts</h2>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-md bg-error-container/30 border border-error-container rounded-xl">
+<div class="flex gap-md items-center">
+<span class="material-symbols-outlined text-error" data-icon="inventory_2">inventory_2</span>
+<div>
+<p class="font-body-md text-body-md text-on-error-container font-semibold">Whole Milk (3.5%)</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[15%]"></div>
+</div>
+<span class="font-label-md text-label-md text-error">Only 4L left</span>
+</div>
+</div>
+</div>
+<button class="font-label-md text-label-md text-on-error bg-error px-3 py-1 rounded-lg">Restock</button>
+</div>
+<div class="flex items-center justify-between p-md bg-tertiary-container/10 border border-tertiary-container/20 rounded-xl">
+<div class="flex gap-md items-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="inventory_2">inventory_2</span>
+<div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant font-semibold">Paper Cups (12oz)</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[28%]"></div>
+</div>
+<span class="font-label-md text-label-md text-tertiary">Only 120 units left</span>
+</div>
+</div>
+</div>
+<button class="font-label-md text-label-md text-on-tertiary bg-tertiary px-3 py-1 rounded-lg">Order</button>
+</div>
+<div class="flex items-center justify-between p-md bg-tertiary-container/10 border border-tertiary-container/20 rounded-xl">
+<div class="flex gap-md items-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="inventory_2">inventory_2</span>
+<div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant font-semibold">Sugar Packets</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[35%]"></div>
+</div>
+<span class="font-label-md text-label-md text-tertiary">Only 500 units left</span>
+</div>
+</div>
+</div>
+<button class="font-label-md text-label-md text-on-tertiary bg-tertiary px-3 py-1 rounded-lg">Order</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 border-t bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-none">
+<div class="flex justify-around items-center h-16 w-full px-2 pb-safe">
+<!-- Active: Sales/Dashboard -->
+<button class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-sans text-[11px] font-medium">Sales</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-sans text-[11px] font-medium">Products</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined" data-icon="warehouse">warehouse</span>
+<span class="font-sans text-[11px] font-medium">Inventory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans text-[11px] font-medium">Debt</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-sans text-[11px] font-medium">More</span>
+</button>
+</div>
+</nav>
+</body></html>

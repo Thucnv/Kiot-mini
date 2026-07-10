@@ -1,0 +1,7 @@
+.DS_Store
+.idea/
+.vscode/
+.windsurf/
+build/
+*.log
+code/mcp_config.json

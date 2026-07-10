@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed": "#d5e3ff",
+                        "tertiary-fixed": "#ffdbca",
+                        "primary-container": "#0070d2",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#b85200",
+                        "tertiary": "#924000",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#0058a7",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c1c6d5",
+                        "on-primary-fixed": "#001b3b",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#717784",
+                        "on-surface-variant": "#414753",
+                        "secondary-fixed-dim": "#88d982",
+                        "tertiary-fixed-dim": "#ffb68e",
+                        "on-primary-container": "#f3f5ff",
+                        "on-tertiary-fixed-variant": "#773300",
+                        "on-error-container": "#93000a",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#a3f69c",
+                        "secondary": "#1b6d24",
+                        "secondary-container": "#a0f399",
+                        "inverse-primary": "#a7c8ff",
+                        "on-primary-fixed-variant": "#004788",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-tertiary-container": "#fff3ee",
+                        "surface-tint": "#005eb2",
+                        "on-secondary-container": "#217128",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#331200",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#005312",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "12px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "margin-tablet": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full px-6 h-14">
+<div class="flex items-center gap-4">
+<button class="text-blue-600 dark:text-blue-400 p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-inter text-lg font-bold text-blue-600 dark:text-blue-400 tracking-tight">POS Manager</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-slate-500 dark:text-slate-400 p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs">TM</div>
+</div>
+</header>
+<main class="pt-14 pb-16 min-h-screen">
+<!-- Dashboard Summary & Search Header -->
+<section class="bg-white px-6 py-6 border-b border-outline-variant">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-on-surface">Products</h2>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-4 py-2 rounded-lg flex items-center gap-2 transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="font-label-md">THÊM MỚI</span>
+</button>
+</div>
+<!-- Search & Filter Controls -->
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-10 pl-10 pr-10 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent font-body-sm text-on-surface-variant outline-none" placeholder="Tìm tên, mã hàng..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary">
+<span class="material-symbols-outlined">barcode_scanner</span>
+</button>
+</div>
+<button class="h-10 px-4 border border-outline-variant rounded-lg flex items-center gap-2 bg-white text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="font-label-md hidden sm:block">BỘ LỌC</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Category Horizontal Scroll -->
+<div class="bg-white border-b border-outline-variant px-6 py-3 flex gap-2 overflow-x-auto hide-scrollbar">
+<span class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-full font-label-md whitespace-nowrap cursor-pointer">Tất cả</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-container transition-colors">Cà phê</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-container transition-colors">Trà sữa</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-container transition-colors">Đồ ăn nhẹ</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-container transition-colors">Topping</span>
+</div>
+<!-- Product List Canvas -->
+<section class="p-4 md:px-lg space-y-3">
+<!-- Product Item Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-3 flex gap-4 items-center relative overflow-hidden group hover:border-primary-fixed transition-colors">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up of a perfectly crafted hot latte with elegant foam art in a white ceramic cup on a dark surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8BcgeD1MNB9xgHaiG5MKc6I4uXkIcHgCsE7ae3PESbGHr6JmsIMRj_7qiBxkcCIZeOp1WhAU98WFEP_0mW-5CH9qGnJFdvmATPtOPGh1FVzMAgVY-dRyZl4Io67VqLRc62YjLTM61NHQ7KpNmhSRbiTLR0hrpUAbjzKPe064v0_HW39HjJyiu-wl2uq-kyzxgeNR9ofh2IRwJpscC6VqDItKu0nhuFoOEMED2z1Sr0wcXjnlvHO2X2uO8qjvf3sBO199VMfAeko-3"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-title-sm text-on-surface truncate">Cà phê Sữa Đá</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Recipe</span>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">category</span> Cà phê
+                        </p>
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Tồn: <span class="text-secondary font-bold">45</span>
+</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-sm text-primary">29.000</p>
+<div class="flex gap-1 justify-end mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Item Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-3 flex gap-4 items-center group hover:border-primary-fixed transition-colors">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Cold refreshing matcha latte with layers of green tea and creamy milk in a tall glass with ice cubes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGlrA32eehnJTUN_FP__Bd6s1W2OPjHfMDb-FD7sL6DMUhK4Un7NPQY3f2mbEv4kS-cBXIEbTCViN-HWV17NtAGRDeQlymRSM8b-CEhWGyusHIzg9QFt5yErwBZyeq_dbMkhrsXnu0S2SuX-eZc9yRIACycpz1Hy3ZTFQ02K8gcom9v9XZQLBRi8n6LUyK9rvujn-Az3sIOmCUufBYCgzZUD4wkAfjee4uNM8fJmJegG1LXCJkfskOBVz2a3PWkbM6CXva7hiRBYoB"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-title-sm text-on-surface truncate">Matcha Latte</h3>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">category</span> Trà sữa
+                        </p>
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Tồn: <span class="text-secondary font-bold">12</span>
+</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-sm text-primary">45.000</p>
+<div class="flex gap-1 justify-end mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Item Card (Low Stock) -->
+<div class="bg-white border border-outline-variant rounded-xl p-3 flex gap-4 items-center group hover:border-primary-fixed transition-colors">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Glazed chocolate donut with sprinkles served on a minimal white ceramic plate with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBI4YItV_yXiBcVCeGs29Q_0XLfIXPWTLBBTkOJThddcva3b3MZCJsmATDCQZkxfCdtVBynVUG5QzNsJTZ5mrGYKMcGaYaVSSfQbqkv9kZhc2cwZ5LMgl25HRCvN9xA-XHsdWrNQlB70LR6BajldGu1daSUxLrtIRH11bJnvPkg3UNfdVKYW_Cs08r1MJYxPFLJ-AuJrQ40lSffQ8ImAHVUPPRUpl-6HMvvZiQu2o8UYSc-bQOHIfJp3cTRXZ8Twn5Ry36StqPFEKy"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-title-sm text-on-surface truncate">Bánh Donut Dâu</h3>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">category</span> Đồ ăn nhẹ
+                        </p>
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Tồn: <span class="text-error font-bold">2</span>
+<span class="bg-error-container text-on-error-container px-1.5 py-0.5 rounded text-[9px] font-bold">SẮP HẾT</span>
+</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-sm text-primary">22.000</p>
+<div class="flex gap-1 justify-end mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Item Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-3 flex gap-4 items-center group hover:border-primary-fixed transition-colors">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Fresh organic orange juice with ice in a clear glass on a sunlit marble table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUSeg2rxQEZxiG2m1AkMLwY01ctaa14r3sRLrWDohGHZ0GpoKOkNY2uC5fG_8xA-wMy8D2ZaGIjnCWxrdomGyr7QMYJ-iR0S3Wupc5YuQK82fitYrBxnZk9jDvsORsAQVhFbRmUAeqM4Yw7tl7cw3GKZgmRvlPf_nQ3hrwZa4JdOodYJLqPDlXsqK1lTgWV-4cQz-FVy0Dfdt3_7eVuPlL4StCxqbKMJAcPVmIYM0iGB2Tg2YP4f76XEK1aO0E3gbxVOZLcsmScY6f"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-title-sm text-on-surface truncate">Nước Cam Ép</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Recipe</span>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1">
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">category</span> Cà phê
+                        </p>
+<p class="text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Tồn: <span class="text-secondary font-bold">88</span>
+</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-sm text-primary">35.000</p>
+<div class="flex gap-1 justify-end mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md py-1 w-16 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-inter text-[11px] font-medium">Products</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 w-16 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">category</span>
+<span class="font-inter text-[11px] font-medium">Categories</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 w-16 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-inter text-[11px] font-medium">Invoices</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 w-16 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-[11px] font-medium">Settings</span>
+</div>
+</nav>
+<!-- Floating FAB for Quick Add (Secondary Visual Cue) -->
+<button class="fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center md:hidden active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</body></html>

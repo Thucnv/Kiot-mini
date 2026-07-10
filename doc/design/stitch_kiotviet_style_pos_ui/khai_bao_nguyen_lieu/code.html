@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-on-surface": "#eaf1ff",
+                "outline-variant": "#c1c6d5",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface": "#f8f9ff",
+                "tertiary-container": "#b85200",
+                "secondary": "#1b6d24",
+                "tertiary": "#924000",
+                "surface-variant": "#d3e4fe",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed-variant": "#005312",
+                "primary-container": "#0070d2",
+                "primary": "#0058a7",
+                "surface-container": "#e5eeff",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#dce9ff",
+                "secondary-fixed-dim": "#88d982",
+                "background": "#f8f9ff",
+                "secondary-container": "#a0f399",
+                "on-primary-fixed": "#001b3b",
+                "on-secondary-fixed": "#002204",
+                "tertiary-fixed": "#ffdbca",
+                "surface-tint": "#005eb2",
+                "on-background": "#0b1c30",
+                "outline": "#717784",
+                "on-tertiary-fixed": "#331200",
+                "surface-container-highest": "#d3e4fe",
+                "on-surface-variant": "#414753",
+                "primary-fixed-dim": "#a7c8ff",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "surface-dim": "#cbdbf5",
+                "on-primary-container": "#f3f5ff",
+                "error": "#ba1a1a",
+                "on-secondary-container": "#217128",
+                "error-container": "#ffdad6",
+                "on-tertiary-container": "#fff3ee",
+                "surface-container-low": "#eff4ff",
+                "secondary-fixed": "#a3f69c",
+                "primary-fixed": "#d5e3ff",
+                "on-tertiary-fixed-variant": "#773300",
+                "on-surface": "#0b1c30",
+                "tertiary-fixed-dim": "#ffb68e",
+                "on-primary-fixed-variant": "#004788",
+                "surface-bright": "#f8f9ff",
+                "inverse-surface": "#213145",
+                "inverse-primary": "#a7c8ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "lg": "24px",
+                "xs": "4px",
+                "sm": "8px",
+                "margin-mobile": "16px",
+                "md": "16px",
+                "xl": "32px",
+                "unit": "4px",
+                "margin-tablet": "24px",
+                "gutter": "12px"
+            },
+            "fontFamily": {
+                "font-inter": ["Inter", "sans-serif"],
+                "body-sm": ["Inter"],
+                "data-mono": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-md": ["Inter"],
+                "label-md": ["Inter"],
+                "display-lg": ["Inter"],
+                "title-sm": ["Inter"]
+            },
+            "fontSize": {
+                "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "title-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8f9ff;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .custom-shadow {
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 fixed top-0 w-full z-50 flex justify-between items-center px-4 h-14">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 active:opacity-70">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">arrow_back</span>
+</button>
+<h1 class="font-inter text-sm font-semibold tracking-tight text-on-surface">Khai báo nguyên liệu</h1>
+</div>
+<button class="font-inter text-sm font-semibold tracking-tight text-blue-600 dark:text-blue-400 transition-colors duration-200 active:opacity-70">
+            Lưu
+        </button>
+</header>
+<main class="pt-20 pb-28 px-4 max-w-2xl mx-auto space-y-4">
+<!-- Section: Basic Information -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden custom-shadow">
+<div class="p-4 space-y-4">
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Tên nguyên liệu *</label>
+<input class="w-full h-10 px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md transition-all" placeholder="Ví dụ: Hạt cafe Robusta" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Mã nguyên liệu</label>
+<div class="relative">
+<input class="w-full h-10 px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md" placeholder="Mã tự sinh" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline text-lg">barcode_scanner</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Nhóm nguyên liệu</label>
+<div class="relative">
+<select class="w-full h-10 px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md appearance-none">
+<option>Đồ uống</option>
+<option>Topping</option>
+<option>Đồ ăn</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Units & Pricing -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden custom-shadow">
+<div class="p-4 space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Đơn vị tính</label>
+<div class="relative">
+<select class="w-full h-10 px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md appearance-none">
+<option>kg</option>
+<option>g</option>
+<option>ml</option>
+<option>bao</option>
+<option>cái</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Giá vốn (VNĐ)</label>
+<input class="w-full h-10 px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md text-right" placeholder="0" type="number"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Tồn kho tối thiểu</label>
+<div class="flex gap-2">
+<input class="flex-1 h-10 px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md" placeholder="Ví dụ: 5" type="number"/>
+<div class="flex items-center gap-2 px-3 bg-surface-container-low rounded border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-lg" data-weight="fill">notifications_active</span>
+<span class="text-body-sm font-body-sm text-secondary">Cảnh báo hết hàng</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Notes -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden custom-shadow">
+<div class="p-4 space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant">Ghi chú</label>
+<textarea class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-outline-variant rounded focus:outline-none focus:border-primary-container text-body-md font-body-md resize-none" placeholder="Nhập ghi chú chi tiết về nguyên liệu..." rows="3"></textarea>
+</div>
+</div>
+<!-- Visual Enhancement: Quick Image Upload (The KiotViet Flair) -->
+<div class="flex items-center justify-center p-6 border-2 border-dashed border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="text-center">
+<div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center mx-auto mb-2">
+<span class="material-symbols-outlined text-primary">add_a_photo</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Thêm ảnh nguyên liệu</p>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 z-50">
+<div class="max-w-2xl mx-auto flex gap-3">
+<button class="flex-1 h-11 bg-surface-container-high text-on-surface-variant font-inter text-sm font-semibold rounded active:scale-95 transition-transform">
+                Hủy bỏ
+            </button>
+<button class="flex-[2] h-11 bg-primary text-on-primary font-inter text-sm font-semibold rounded shadow-lg active:scale-95 transition-transform">
+                Lưu (F10)
+            </button>
+</div>
+</footer>
+<!-- Bottom Nav (Hidden on Focused Task Screens per Semantic Shell Mandate, but defined here for context) -->
+<!-- Navigation suppressed as this is a focused transactional screen with a "Back" and "Save" action -->
+<!-- Mobile-only floating element hint -->
+<div class="md:hidden fixed bottom-24 right-4">
+<button class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</button>
+</div>
+</body></html>

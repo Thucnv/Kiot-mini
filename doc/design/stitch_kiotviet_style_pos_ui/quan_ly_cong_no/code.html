@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Debt Management - KiotPro POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#eff4ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#dce9ff",
+                    "background": "#f8f9ff",
+                    "on-tertiary-container": "#fff3ee",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary-container": "#217128",
+                    "inverse-primary": "#a7c8ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "primary": "#0058a7",
+                    "on-primary-fixed-variant": "#004788",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#414753",
+                    "on-primary-container": "#f3f5ff",
+                    "secondary-fixed": "#a3f69c",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary": "#1b6d24",
+                    "secondary-fixed-dim": "#88d982",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "primary-fixed": "#d5e3ff",
+                    "on-tertiary-fixed-variant": "#773300",
+                    "surface-dim": "#cbdbf5",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "primary-container": "#0070d2",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#002204",
+                    "secondary-container": "#a0f399",
+                    "surface-container": "#e5eeff",
+                    "surface-tint": "#005eb2",
+                    "on-secondary-fixed-variant": "#005312",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-fixed": "#331200",
+                    "outline-variant": "#c1c6d5",
+                    "outline": "#717784",
+                    "on-primary-fixed": "#001b3b",
+                    "tertiary": "#924000",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb68e",
+                    "on-surface": "#0b1c30",
+                    "tertiary-container": "#b85200",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "12px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "margin-tablet": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b bg-white border-slate-200 shadow-none">
+<div class="flex justify-between items-center h-14 px-6 max-w-full">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged asian business owner with a friendly smile wearing a smart casual shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTtxmM0QeSo3gMPes9_zCDFhdxwCDQc1Z6J3JXjEu4cRkNRR0i93HS3oF3320HpBStdq0lZepaxN8qG9KJJiDWR6DZ_0DWI29PaIj4S3XxzfM-II6SL6ObV_fB9pypfe_1kCZc7laA97fqKIZcI_307aKTLR3ydN91kt39_UCE_2evo-LmtUJnoS103rKxMBl88dXhS00OUmnJ6M6zU6q5EX5joehF36ZI8xNdIEObzEAH4GXCv3k2TnxaKWpzetsoIpJBT4PLL8CR"/>
+</div>
+<h1 class="text-lg font-bold text-blue-700 font-sans tracking-tight">KiotPro POS</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-slate-500">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors active:opacity-80 relative">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-14 pb-16 min-h-screen px-4 md:px-lg lg:px-xl">
+<div class="max-w-7xl mx-auto py-md grid grid-cols-1 md:grid-cols-12 gap-gutter lg:gap-lg">
+<!-- Left Panel: Customer Debt Overview -->
+<div class="md:col-span-4 lg:col-span-3 space-y-md">
+<div class="bg-white border border-outline-variant rounded-xl p-md">
+<h2 class="font-headline-md text-title-sm mb-xs">Customer List</h2>
+<p class="text-body-sm text-on-surface-variant mb-md">Total Outstanding: <span class="font-bold text-error">₫45,200,000</span></p>
+<div class="relative mb-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Search customer..." type="text"/>
+</div>
+<div class="space-y-xs max-h-[530px] overflow-y-auto custom-scrollbar">
+<!-- Customer Item (Active) -->
+<div class="p-sm rounded-lg bg-surface-container border border-primary/20 flex flex-col gap-1 cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-title-sm text-body-sm text-primary">Nguyen Van An</span>
+<span class="text-error font-bold text-body-sm">₫12,500,000</span>
+</div>
+<div class="flex justify-between items-center text-label-md text-on-surface-variant">
+<span>KH00124</span>
+<span>3 Invoices</span>
+</div>
+</div>
+<!-- Customer Item -->
+<div class="p-sm rounded-lg hover:bg-surface-container-low transition-colors border border-transparent flex flex-col gap-1 cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-title-sm text-body-sm">Tran Thi Bich</span>
+<span class="text-on-surface font-bold text-body-sm">₫2,300,000</span>
+</div>
+<div class="flex justify-between items-center text-label-md text-on-surface-variant">
+<span>KH00156</span>
+<span>1 Invoice</span>
+</div>
+</div>
+<!-- Customer Item (High Warning) -->
+<div class="p-sm rounded-lg hover:bg-surface-container-low transition-colors border border-transparent flex flex-col gap-1 cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-title-sm text-body-sm">Le Hoang Minh</span>
+<span class="text-error font-bold text-body-sm">₫28,400,000</span>
+</div>
+<div class="flex justify-between items-center text-label-md text-on-surface-variant">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>High Debt</span>
+</div>
+<span>5 Invoices</span>
+</div>
+</div>
+<!-- Customer Item -->
+<div class="p-sm rounded-lg hover:bg-surface-container-low transition-colors border border-transparent flex flex-col gap-1 cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-title-sm text-body-sm">Phan Minh Tri</span>
+<span class="text-on-surface font-bold text-body-sm">₫1,500,000</span>
+</div>
+<div class="flex justify-between items-center text-label-md text-on-surface-variant">
+<span>KH00192</span>
+<span>1 Invoice</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Invoice Details & Collection -->
+<div class="md:col-span-8 lg:col-span-9 space-y-md">
+<!-- Summary Bento Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<div class="bg-white border border-outline-variant rounded-xl p-md flex flex-col justify-between">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Total Sales (Nguyen Van An)</span>
+<div class="mt-2">
+<span class="text-headline-md font-bold text-on-surface">₫45,000,000</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-primary/10 rounded-xl p-md flex flex-col justify-between">
+<span class="text-label-md text-primary uppercase tracking-wider">Total Paid</span>
+<div class="mt-2">
+<span class="text-headline-md font-bold text-primary">₫32,500,000</span>
+</div>
+</div>
+<div class="bg-error-container border border-error/10 rounded-xl p-md flex flex-col justify-between">
+<span class="text-label-md text-error uppercase tracking-wider">Remaining Debt</span>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="text-headline-md font-bold text-error">₫12,500,000</span>
+<span class="material-symbols-outlined text-error text-xl" data-weight="fill">priority_high</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Debt Invoices Table -->
+<div class="lg:col-span-7 bg-white border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-md py-sm border-b border-outline-variant flex justify-between items-center bg-slate-50/50">
+<h3 class="font-title-sm text-body-md">Outstanding Invoices</h3>
+<span class="text-label-md bg-white border px-2 py-0.5 rounded-full">3 Orders</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 border-b border-outline-variant">
+<tr>
+<th class="px-md py-sm text-label-md text-on-surface-variant">Invoice ID</th>
+<th class="px-md py-sm text-label-md text-on-surface-variant text-right">Total</th>
+<th class="px-md py-sm text-label-md text-on-surface-variant text-right">Debt</th>
+<th class="px-md py-sm text-label-md text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer bg-blue-50/30">
+<td class="px-md py-sm">
+<div class="font-data-mono text-body-sm text-primary">HD00892</div>
+<div class="text-[11px] text-on-surface-variant">12 Oct 2023</div>
+</td>
+<td class="px-md py-sm text-right text-body-sm">₫8,000,000</td>
+<td class="px-md py-sm text-right font-bold text-error text-body-sm">₫8,000,000</td>
+<td class="px-md py-sm">
+<span class="inline-block px-2 py-1 bg-error-container text-on-error-container text-[11px] font-bold rounded">DEBT</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-md py-sm">
+<div class="font-data-mono text-body-sm">HD00845</div>
+<div class="text-[11px] text-on-surface-variant">05 Oct 2023</div>
+</td>
+<td class="px-md py-sm text-right text-body-sm">₫15,000,000</td>
+<td class="px-md py-sm text-right font-bold text-error text-body-sm">₫4,500,000</td>
+<td class="px-md py-sm">
+<span class="inline-block px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-bold rounded uppercase">Partial</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-md py-sm">
+<div class="font-data-mono text-body-sm">HD00712</div>
+<div class="text-[11px] text-on-surface-variant">22 Sep 2023</div>
+</td>
+<td class="px-md py-sm text-right text-body-sm">₫22,000,000</td>
+<td class="px-md py-sm text-right text-body-sm">₫0</td>
+<td class="px-md py-sm">
+<span class="inline-block px-2 py-1 bg-secondary-container text-on-secondary-container text-[11px] font-bold rounded uppercase">Paid</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Payment Collection Form -->
+<div class="lg:col-span-5 space-y-md">
+<div class="bg-white border border-outline-variant rounded-xl p-md">
+<div class="flex items-center gap-2 mb-md text-primary">
+<span class="material-symbols-outlined">payments</span>
+<h3 class="font-title-sm text-body-md">Collect Payment</h3>
+</div>
+<form class="space-y-sm">
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Select Invoice</label>
+<div class="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-lg flex items-center justify-between cursor-pointer">
+<span class="text-body-sm">HD00892 - Outstanding ₫8,000,000</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Payment Amount (₫)</label>
+<div class="relative">
+<input class="w-full h-10 px-3 pr-10 border border-outline-variant rounded-lg text-body-sm font-bold text-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="8,000,000"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-sm">VND</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Payment Date</label>
+<input class="w-full h-10 px-3 border border-outline-variant rounded-lg text-body-sm focus:ring-1 focus:ring-primary outline-none" type="date" value="2023-11-20"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Method</label>
+<select class="w-full h-10 px-3 border border-outline-variant rounded-lg text-body-sm focus:ring-1 focus:ring-primary outline-none bg-white">
+<option>Cash</option>
+<option>Transfer</option>
+<option>E-Wallet</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface-variant mb-1">Note</label>
+<textarea class="w-full p-3 border border-outline-variant rounded-lg text-body-sm focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="Add payment details..." rows="2"></textarea>
+</div>
+<div class="pt-sm">
+<button class="w-full h-11 bg-primary text-on-primary font-bold rounded-lg shadow-sm active:scale-[0.98] transition-transform flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Confirm Payment
+                                    </button>
+</div>
+</form>
+</div>
+<!-- Debt Aging Summary -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-xl p-md">
+<h4 class="text-label-md font-bold text-on-surface-variant mb-sm uppercase tracking-wide">Debt Aging</h4>
+<div class="flex items-center h-3 rounded-full overflow-hidden mb-md">
+<div class="h-full bg-secondary w-[40%]" title="Under 30 days"></div>
+<div class="h-full bg-tertiary w-[30%]" title="31-60 days"></div>
+<div class="h-full bg-error w-[30%]" title="Over 60 days"></div>
+</div>
+<div class="grid grid-cols-3 gap-1">
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant font-medium">0-30d</p>
+<p class="text-label-md font-bold">40%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant font-medium">31-60d</p>
+<p class="text-label-md font-bold">30%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant font-medium">60d+</p>
+<p class="text-label-md font-bold text-error">30%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 border-t bg-white border-slate-200 shadow-none">
+<div class="flex justify-around items-center h-16 w-full px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 px-3 py-1 active:scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-sans text-[11px] font-medium">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 px-3 py-1 active:scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-sans text-[11px] font-medium">Products</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 px-3 py-1 active:scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined">warehouse</span>
+<span class="font-sans text-[11px] font-medium">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-700 bg-blue-50/50 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-sans text-[11px] font-medium">Debt</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 px-3 py-1 active:scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-sans text-[11px] font-medium">More</span>
+</a>
+</div>
+</nav>
+</body></html>

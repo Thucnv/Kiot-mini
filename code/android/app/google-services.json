@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1018077029242",
+    "project_id": "kiot-pro-9570d",
+    "storage_bucket": "kiot-pro-9570d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1018077029242:android:ed84bda8b9d83a755b2cc3",
+        "android_client_info": {
+          "package_name": "com.kiotpro_pos.kiotpro_pos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhtuJVnOmyvhWKQW2GNDG4GKlhLkKjfcQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

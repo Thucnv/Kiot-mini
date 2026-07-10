@@ -1,0 +1,77 @@
+name: kiotpro_pos
+description: KiotPro POS - Offline-first POS & Inventory Management System
+publish_to: 'none'
+version: 1.1.0+4
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_riverpod: ^2.4.9
+  riverpod_annotation: ^2.3.3
+  
+  # Database
+  drift: ^2.14.1
+  sqlite3_flutter_libs: ^0.5.18
+  path_provider: ^2.1.1
+  path: ^1.8.3
+  
+  # Firebase
+  firebase_core: ^4.9.0
+  cloud_firestore: ^6.4.1
+  firebase_auth: ^6.5.1
+  
+  # Supabase Storage
+  supabase_flutter: ^2.0.0
+  
+  # Encryption
+  cryptography: ^2.0.5
+  
+  # Utils
+  intl: ^0.18.1
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.8.1
+  shared_preferences: ^2.2.2
+  
+  # UI
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+  flutter_svg: ^2.0.9
+  image_picker: ^1.0.4
+  flutter_image_compress: 2.3.0
+  flutter_slidable: ^4.0.3
+
+  # PDF
+  pdf: ^3.10.7
+  printing: ^5.12.0
+  share_plus: ^13.1.0
+
+  # Thermal printing (ESC/POS)
+  esc_pos_utils_plus: ^2.0.4
+  print_bluetooth_thermal: ^1.1.0
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Code Generation
+  build_runner: ^2.4.7
+  drift_dev: ^2.14.1
+  riverpod_generator: ^2.3.9
+  freezed: ^2.4.6
+  json_serializable: ^6.7.1
+  
+  # Linting
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/Inter-Regular.ttf
+    - assets/fonts/Inter-Bold.ttf

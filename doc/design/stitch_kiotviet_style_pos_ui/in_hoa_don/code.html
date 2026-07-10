@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice Preview &amp; Print - KiotPro Coffee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed": "#d5e3ff",
+                        "tertiary-fixed": "#ffdbca",
+                        "primary-container": "#0070d2",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#b85200",
+                        "tertiary": "#924000",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#0058a7",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c1c6d5",
+                        "on-primary-fixed": "#001b3b",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#717784",
+                        "on-surface-variant": "#414753",
+                        "secondary-fixed-dim": "#88d982",
+                        "tertiary-fixed-dim": "#ffb68e",
+                        "on-primary-container": "#f3f5ff",
+                        "on-tertiary-fixed-variant": "#773300",
+                        "on-error-container": "#93000a",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#a3f69c",
+                        "secondary": "#1b6d24",
+                        "secondary-container": "#a0f399",
+                        "inverse-primary": "#a7c8ff",
+                        "on-primary-fixed-variant": "#004788",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-tertiary-container": "#fff3ee",
+                        "surface-tint": "#005eb2",
+                        "on-secondary-container": "#217128",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#331200",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#005312",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "12px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "margin-tablet": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .thermal-paper {
+            background-color: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .thermal-paper::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background-image: radial-gradient(circle, transparent, transparent 50%, #f8f9ff 50%, #f8f9ff 100%);
+            background-size: 16px 16px;
+            background-position: bottom;
+        }
+        .dotted-line {
+            border-top: 1px dashed #cbd5e1;
+            margin: 8px 0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen pb-20">
+<!-- Top AppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center w-full px-6 h-14 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors duration-150">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">arrow_back</span>
+</button>
+<h1 class="font-inter text-sm font-semibold tracking-tight text-blue-600 dark:text-blue-400 uppercase">Xem trước hóa đơn</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors duration-150">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">share</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors duration-150">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">more_vert</span>
+</button>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-margin-mobile md:px-margin-tablet py-8 flex flex-col lg:flex-row gap-8">
+<!-- Left Side: Invoice Preview -->
+<div class="flex-1">
+<div class="thermal-paper p-8 mx-auto max-w-[380px] text-slate-800 border border-outline-variant">
+<!-- Receipt Header -->
+<div class="text-center mb-6">
+<h2 class="font-display-lg text-headline-md font-extrabold text-slate-900 mb-1">KiotPro Coffee</h2>
+<p class="text-label-md text-on-surface-variant">123 Lê Lợi, P. Bến Thành, Q.1, HCM</p>
+<p class="text-label-md text-on-surface-variant">Hotline: 1900 1234</p>
+</div>
+<div class="flex justify-between text-[13px] font-medium mb-4">
+<span>Số HĐ: #INV-00892</span>
+<span>15/10/2023 14:30</span>
+</div>
+<div class="dotted-line"></div>
+<!-- Items Table -->
+<div class="py-4">
+<div class="flex justify-between font-bold text-label-md uppercase mb-2">
+<span class="w-1/2">Tên món x SL</span>
+<span class="w-1/2 text-right">Thành tiền</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-body-sm">
+<div class="w-1/2">
+<p class="font-semibold">Cà phê Sữa Đá</p>
+<p class="text-xs text-on-surface-variant">Size L x 2</p>
+</div>
+<span class="w-1/2 text-right font-medium">70.000đ</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<div class="w-1/2">
+<p class="font-semibold">Trà Đào Cam Sả</p>
+<p class="text-xs text-on-surface-variant">Ít đường x 1</p>
+</div>
+<span class="w-1/2 text-right font-medium">45.000đ</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<div class="w-1/2">
+<p class="font-semibold">Bánh Mì Pate</p>
+<p class="text-xs text-on-surface-variant">Không hành x 1</p>
+</div>
+<span class="w-1/2 text-right font-medium">35.000đ</span>
+</div>
+</div>
+</div>
+<div class="dotted-line"></div>
+<!-- Totals -->
+<div class="py-4 space-y-2">
+<div class="flex justify-between text-body-sm">
+<span>Tổng cộng</span>
+<span>150.000đ</span>
+</div>
+<div class="flex justify-between text-body-sm text-error font-medium">
+<span>Giảm giá (Voucher)</span>
+<span>-15.000đ</span>
+</div>
+<div class="flex justify-between text-title-sm font-bold pt-2">
+<span>TỔNG THANH TOÁN</span>
+<span>135.000đ</span>
+</div>
+</div>
+<div class="dotted-line"></div>
+<!-- Footer Info -->
+<div class="text-center py-4 space-y-2">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold uppercase">
+                        Trạng thái: Đã trả
+                    </div>
+<p class="text-body-sm italic mt-4 text-on-surface-variant">Cảm ơn Quý khách. Hẹn gặp lại!</p>
+<div class="mt-4 flex justify-center opacity-80">
+<img alt="QR Code" class="w-20 h-20" data-alt="A clean minimalist QR code representing a digital receipt link for a coffee shop transaction" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCWuIseO5fNLmdC5MfuZSKP5d9SNpDGejZ3yPHItj2V9IplFC3nMSCARRvPpOHllxL3a28vC65CxWcfDLf67XvcMfPEGT2wrjcm0poSbbGqkw7IZhlGyoOfHnsYP6UkqzJ1rTh3B7PUbyi_rySrr9P_YYHbMygsaJQTQchiWl4nwktiOgUlrYm2R0_8Iu6LKK7dm2aKHtelIsarLwIV3a5PbsVJdfHH2fLN9NLnXrq5a4cORtfo4_Gyph0cekJ2WlBeZTR1jdhBIdF"/>
+</div>
+</div>
+<div class="pb-4"></div>
+</div>
+</div>
+<!-- Right Side: Action Panel -->
+<div class="lg:w-80 flex flex-col gap-4">
+<div class="bg-white border border-outline-variant p-6 rounded-lg">
+<h3 class="font-title-sm text-on-surface mb-4">Tùy chọn In ấn</h3>
+<div class="space-y-4">
+<div class="p-3 bg-surface-container-low rounded-lg flex items-center gap-3 border border-surface-variant">
+<span class="material-symbols-outlined text-primary">print</span>
+<div>
+<p class="text-label-md font-bold">Máy in: XPrinter XP-58</p>
+<p class="text-xs text-secondary font-medium flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Đã kết nối Bluetooth
+                            </p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">bluetooth</span>
+                        In hóa đơn (Bluetooth)
+                    </button>
+<button class="w-full bg-surface-container-highest text-primary py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-surface-variant active:scale-[0.98] transition-all border border-primary-fixed">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                        Xuất PDF
+                    </button>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-6 rounded-lg">
+<h3 class="font-title-sm text-on-surface mb-4">Thông tin khách hàng</h3>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">
+                        TA
+                    </div>
+<div>
+<p class="text-body-sm font-bold">Trần Anh</p>
+<p class="text-xs text-on-surface-variant">090xxxx892</p>
+</div>
+</div>
+<div class="flex justify-between text-xs text-on-surface-variant">
+<span>Điểm tích lũy:</span>
+<span class="font-bold text-tertiary">1,240 pts</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 w-16 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-inter text-[11px] font-medium">Products</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 w-16 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-inter text-[11px] font-medium">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md py-1 w-16 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-[11px] font-medium">Invoices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 w-16 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[11px] font-medium">Settings</span>
+</a>
+</nav>
+</body></html>

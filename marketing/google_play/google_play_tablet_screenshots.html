@@ -1,0 +1,216 @@
+p<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiotPro POS - Google Play Tablet Screenshots</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #eaf1fb;
+      color: #0b1c30;
+      font-family: Inter, Arial, sans-serif;
+    }
+    .page {
+      padding: 32px;
+      display: grid;
+      gap: 32px;
+    }
+    .shot {
+      width: 1600px;
+      height: 1000px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 52%, #e7f0fb 100%);
+      border-radius: 0;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 60px rgba(15, 23, 42, .16);
+    }
+    .shot-inner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 470px 1fr;
+    }
+    .hero {
+      padding: 72px 54px;
+      background: linear-gradient(160deg, #0058a7 0%, #0070d2 58%, #31a7ff 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 900; font-size: 31px; }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.18);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.34);
+    }
+    .headline { font-size: 58px; line-height: 1.04; font-weight: 900; letter-spacing: -1.8px; margin: 0 0 24px; }
+    .sub { font-size: 24px; line-height: 1.45; color: rgba(255,255,255,.86); margin: 0; }
+    .badges { display: grid; gap: 14px; }
+    .badge {
+      width: max-content;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .mock {
+      padding: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app {
+      width: 960px;
+      height: 720px;
+      background: #f8f9ff;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 14px solid #172033;
+      box-shadow: 0 30px 70px rgba(15,23,42,.26);
+    }
+    .topbar {
+      height: 62px;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 26px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .topbar .title { color: #0058a7; font-size: 21px; margin-right: 14px; }
+    .topbar .active { color: #0058a7; }
+    .avatar { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: #d3e4fe; }
+    .pos-layout { height: calc(100% - 62px); display: grid; grid-template-columns: 29% 42% 29%; }
+    .col { border-right: 1px solid #e2e8f0; background: white; min-width: 0; }
+    .col:last-child { border-right: 0; }
+    .search { height: 56px; margin: 12px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; display: flex; align-items: center; padding: 0 16px; font-weight: 700; }
+    .grid { padding: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .product { min-height: 106px; border-radius: 18px; background: #f8fbff; border: 1px solid #dbeafe; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .product b { font-size: 15px; }
+    .product span { color: #0058a7; font-weight: 900; }
+    .customer { margin: 12px; height: 56px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; padding: 0 16px; color: #334155; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { color: #64748b; text-align: left; padding: 14px 12px; background: #f8fafc; }
+    td { padding: 16px 12px; border-top: 1px solid #eef2f7; font-weight: 700; }
+    .pay { padding: 22px; display: grid; gap: 18px; }
+    .pay h3 { margin: 0; font-size: 24px; }
+    .row { display: flex; justify-content: space-between; color: #475569; font-size: 17px; font-weight: 700; }
+    .total { padding: 18px; border-radius: 18px; background: #eaf4ff; color: #0058a7; font-size: 26px; font-weight: 900; display: flex; justify-content: space-between; }
+    .button { height: 58px; border-radius: 16px; background: #0058a7; color: white; display: grid; place-items: center; font-size: 20px; font-weight: 900; }
+    .cards { height: calc(100% - 62px); padding: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; background: #f8f9fe; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 22px; padding: 24px; box-shadow: 0 8px 22px rgba(15,23,42,.05); }
+    .card h4 { margin: 0 0 16px; font-size: 22px; color: #0f172a; }
+    .metric { font-size: 38px; font-weight: 900; color: #0058a7; margin: 12px 0; }
+    .muted { color: #64748b; font-size: 17px; line-height: 1.45; font-weight: 650; }
+    .list { display: grid; gap: 12px; }
+    .list-item { padding: 14px; border-radius: 16px; background: #f8fafc; display: flex; justify-content: space-between; font-weight: 800; color: #334155; }
+    .warning { color: #dc2626; }
+    .success { color: #1b6d24; }
+    .feature-grid { height: calc(100% - 62px); padding: 30px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; background: #f8f9fe; }
+    .recipe { display: grid; gap: 14px; }
+    .ingredient { display: flex; justify-content: space-between; align-items: center; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; font-weight: 800; }
+    .pill { padding: 8px 12px; border-radius: 999px; background: #eaf4ff; color: #0058a7; font-weight: 900; }
+    .backup-visual { display: grid; place-items: center; height: 100%; }
+    .cloud { width: 370px; height: 230px; border-radius: 46px; background: linear-gradient(135deg, #eaf4ff, #fff); border: 1px solid #bfdbfe; display: grid; place-items: center; font-size: 92px; box-shadow: 0 18px 45px rgba(0,88,167,.16); }
+    @media print {
+      body { background: white; }
+      .page { padding: 0; gap: 0; }
+      .shot { page-break-after: always; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="shot" id="screen-01">
+      <div class="shot-inner">
+        <aside class="hero">
+          <div class="brand"><div class="logo">▣</div>KiotPro POS</div>
+          <div>
+            <h1 class="headline">Bán hàng nhanh trên tablet</h1>
+            <p class="sub">Giao diện POS 3 cột tối ưu cho quầy thu ngân, thao tác nhanh và rõ ràng.</p>
+          </div>
+          <div class="badges"><div class="badge">Offline-first</div><div class="badge">F&B & Bán lẻ</div></div>
+        </aside>
+        <div class="mock">
+          <div class="app">
+            <div class="topbar"><span class="title">KiotPro POS</span><span class="active">Bán hàng</span><span>Hóa đơn</span><span>Sản phẩm</span><span>Kho</span><div class="avatar"></div></div>
+            <div class="pos-layout">
+              <div class="col"><div class="search">Tìm sản phẩm...</div><div class="grid"><div class="product"><b>Trà sữa truyền thống</b><span>35.000đ</span></div><div class="product"><b>Cà phê sữa đá</b><span>29.000đ</span></div><div class="product"><b>Bánh mì thịt</b><span>25.000đ</span></div><div class="product"><b>Topping trân châu</b><span>8.000đ</span></div></div></div>
+              <div class="col"><div class="customer">Khách hàng: Anh Minh</div><table><thead><tr><th>Món</th><th>SL</th><th>Tiền</th></tr></thead><tbody><tr><td>Trà sữa</td><td>2</td><td>70.000đ</td></tr><tr><td>Cà phê</td><td>1</td><td>29.000đ</td></tr><tr><td>Trân châu</td><td>2</td><td>16.000đ</td></tr></tbody></table></div>
+              <div class="col"><div class="pay"><h3>Thanh toán</h3><div class="row"><span>Tạm tính</span><b>115.000đ</b></div><div class="row"><span>Giảm giá</span><b>5.000đ</b></div><div class="total"><span>Cần trả</span><span>110.000đ</span></div><div class="button">Hoàn tất đơn</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shot" id="screen-02">
+      <div class="shot-inner">
+        <aside class="hero">
+          <div class="brand"><div class="logo">▣</div>KiotPro POS</div>
+          <div><h1 class="headline">Quản lý sản phẩm dễ dàng</h1><p class="sub">Theo dõi giá bán, SKU, nhóm hàng và trạng thái kinh doanh trong một nơi.</p></div>
+          <div class="badges"><div class="badge">Sản phẩm</div><div class="badge">SKU tự động</div></div>
+        </aside>
+        <div class="mock"><div class="app"><div class="topbar"><span class="title">KiotPro POS</span><span>Bán hàng</span><span class="active">Sản phẩm</span><span>Kho</span><div class="avatar"></div></div><div class="cards"><div class="card"><h4>Tổng sản phẩm</h4><div class="metric">128</div><p class="muted">Đang bán tại cửa hàng</p></div><div class="card"><h4>Nhóm hàng</h4><div class="metric">12</div><p class="muted">Đồ uống, đồ ăn, topping, bán lẻ</p></div><div class="card"><h4>Danh sách nổi bật</h4><div class="list"><div class="list-item"><span>Trà sữa</span><span>35.000đ</span></div><div class="list-item"><span>Cà phê</span><span>29.000đ</span></div><div class="list-item"><span>Bánh mì</span><span>25.000đ</span></div><div class="list-item"><span>Topping</span><span>8.000đ</span></div></div></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="shot" id="screen-03">
+      <div class="shot-inner">
+        <aside class="hero">
+          <div class="brand"><div class="logo">▣</div>KiotPro POS</div>
+          <div><h1 class="headline">Kiểm soát kho chính xác</h1><p class="sub">Quản lý tồn kho sản phẩm, nguyên liệu, nhập hàng và cảnh báo số lượng thấp.</p></div>
+          <div class="badges"><div class="badge">Tồn kho</div><div class="badge">Nhập kho</div></div>
+        </aside>
+        <div class="mock"><div class="app"><div class="topbar"><span class="title">KiotPro POS</span><span>Sản phẩm</span><span class="active">Kho</span><span>Nguyên liệu</span><div class="avatar"></div></div><div class="cards"><div class="card"><h4>Tồn kho thấp</h4><div class="metric warning">8</div><p class="muted">Mặt hàng cần nhập thêm</p></div><div class="card"><h4>Phiếu nhập hôm nay</h4><div class="metric success">6</div><p class="muted">Cập nhật tồn kho tự động</p></div><div class="card"><h4>Nguyên liệu</h4><div class="list"><div class="list-item"><span>Sữa tươi</span><span>12 lít</span></div><div class="list-item"><span>Trân châu</span><span>4 kg</span></div><div class="list-item"><span>Cà phê hạt</span><span>9 kg</span></div><div class="list-item warning"><span>Đường</span><span>Thấp</span></div></div></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="shot" id="screen-04">
+      <div class="shot-inner">
+        <aside class="hero">
+          <div class="brand"><div class="logo">▣</div>KiotPro POS</div>
+          <div><h1 class="headline">Tự động trừ nguyên liệu</h1><p class="sub">Thiết lập công thức cho món bán ra và kiểm soát nguyên liệu tiêu hao sau mỗi đơn hàng.</p></div>
+          <div class="badges"><div class="badge">Công thức/BOM</div><div class="badge">Chống thất thoát</div></div>
+        </aside>
+        <div class="mock"><div class="app"><div class="topbar"><span class="title">KiotPro POS</span><span class="active">Công thức</span><span>Nguyên liệu</span><span>Kho</span><div class="avatar"></div></div><div class="feature-grid"><div class="card"><h4>Công thức: Trà sữa truyền thống</h4><div class="recipe"><div class="ingredient"><span>Trà đen</span><span class="pill">30 ml</span></div><div class="ingredient"><span>Sữa tươi</span><span class="pill">120 ml</span></div><div class="ingredient"><span>Đường</span><span class="pill">20 g</span></div><div class="ingredient"><span>Trân châu</span><span class="pill">50 g</span></div></div></div><div class="card"><h4>Khi bán 2 ly</h4><div class="metric">Tự trừ kho</div><p class="muted">Nếu nguyên liệu không đủ, hệ thống chặn đơn và báo chi tiết nguyên liệu thiếu.</p></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="shot" id="screen-05">
+      <div class="shot-inner">
+        <aside class="hero">
+          <div class="brand"><div class="logo">▣</div>KiotPro POS</div>
+          <div><h1 class="headline">Theo dõi công nợ rõ ràng</h1><p class="sub">Ghi nhận thanh toán đủ, thanh toán một phần hoặc bán ghi nợ cho khách hàng quen.</p></div>
+          <div class="badges"><div class="badge">Công nợ</div><div class="badge">Thu nợ</div></div>
+        </aside>
+        <div class="mock"><div class="app"><div class="topbar"><span class="title">KiotPro POS</span><span>Bán hàng</span><span class="active">Hóa đơn</span><span>Công nợ</span><div class="avatar"></div></div><div class="cards"><div class="card"><h4>Còn phải thu</h4><div class="metric">2.450.000đ</div><p class="muted">Tổng công nợ khách hàng</p></div><div class="card"><h4>Đã thu hôm nay</h4><div class="metric success">850.000đ</div><p class="muted">Cập nhật sau mỗi lần thanh toán</p></div><div class="card"><h4>Khách hàng</h4><div class="list"><div class="list-item"><span>Chị Hoa</span><span>320.000đ</span></div><div class="list-item"><span>Anh Minh</span><span>180.000đ</span></div><div class="list-item"><span>Công ty A</span><span>1.200.000đ</span></div></div></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="shot" id="screen-06">
+      <div class="shot-inner">
+        <aside class="hero">
+          <div class="brand"><div class="logo">▣</div>KiotPro POS</div>
+          <div><h1 class="headline">Dữ liệu luôn sẵn sàng</h1><p class="sub">Làm việc ổn định khi mất mạng và hỗ trợ sao lưu để khôi phục dữ liệu khi cần.</p></div>
+          <div class="badges"><div class="badge">Không cần mạng liên tục</div><div class="badge">Sao lưu an toàn</div></div>
+        </aside>
+        <div class="mock"><div class="app"><div class="topbar"><span class="title">KiotPro POS</span><span class="active">Cài đặt</span><span>Sao lưu</span><span>Tài khoản</span><div class="avatar"></div></div><div class="feature-grid"><div class="card backup-visual"><div class="cloud">☁</div></div><div class="card"><h4>Sao lưu dữ liệu cửa hàng</h4><div class="metric success">Đã bảo vệ</div><p class="muted">Đơn hàng, sản phẩm, tồn kho và dữ liệu vận hành được lưu cục bộ trước, sau đó hỗ trợ sao lưu để giảm rủi ro mất dữ liệu.</p><br><div class="button">Sao lưu ngay</div></div></div></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
