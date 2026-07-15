@@ -11,4 +11,13 @@ abstract class OrderRepository {
   Future<Either<Failure, List<Order>>> getOrdersByCustomerPhone(int shopId, String phone);
   Future<Either<Failure, Order>> updateOrder(Order order);
   Future<Either<Failure, Unit>> deleteOrder(int orderId);
+  /// Report-specific: lấy đơn hàng type=sale, filter theo khoảng ngày
+  Future<Either<Failure, List<Order>>> getOrdersForReport(int shopId, {DateTime? from, DateTime? to});
+  /// Batch update tên + SĐT khách hàng trên toàn bộ đơn hàng cùng SĐT cũ
+  Future<Either<Failure, Unit>> updateCustomerInfoByPhone(
+    int shopId,
+    String oldPhone,
+    String newName,
+    String newPhone,
+  );
 }

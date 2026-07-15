@@ -1,7 +1,7 @@
 # Kế hoạch triển khai: Quản lý Công nợ, Thanh toán Công nợ, Báo cáo
 
 **Ngày lập:** 03/07/2026
-**Trạng thái:** Chờ review
+**Trạng thái:** Phase 0–2 hoàn thành ✅ — Phase 3–5 đang triển khai
 
 ---
 
@@ -48,33 +48,33 @@ newAvgCost = (currentStock * currentAvgCost + importQty * importCostPrice) / (cu
 
 ## 3. Phase Plan (đánh dấu tick khi hoàn thành)
 
-### Phase 0 — Data foundation (bắt buộc làm trước, không có UI)
-- [ ] Xác nhận/thêm field `costPrice` vào `Material` entity + Drift table `Materials`.
-- [ ] Thêm field `costPriceAtSale` (int, nullable) vào `OrderItem` entity + `OrderItems` Drift table.
-- [ ] Viết hàm dùng chung `updateWeightedAverageCost()` trong `import_receipt_repository_impl.dart`, gọi khi tạo phiếu nhập (cả product & material).
-- [ ] Sửa flow tạo Order (nơi xử lý trừ kho khi lưu đơn) để snapshot `product.costPrice` hiện tại vào `OrderItem.costPriceAtSale`.
-- [ ] Với sản phẩm có `isRecipeRequired = true`: giá vốn tại thời điểm bán = tổng (`recipe_item.quantity * material.costPrice hiện tại`), tính runtime lúc bán (không dùng `product.costPrice` tĩnh).
-- [ ] Cập nhật `schemaVersion` theo baseline dev (bump thẳng, không cần migration incremental) — có thể xóa app/cài lại để tạo DB mới, không cần xử lý dữ liệu cũ.
-- [ ] Unit test: 2 phiếu nhập giá khác nhau → verify avg cost đúng công thức; verify order snapshot đúng costPrice tại thời điểm bán.
+### Phase 0 — Data foundation ✅ HOÀN THÀNH
+- [x] Xác nhận/thêm field `costPrice` vào `Material` entity + Drift table `Materials`.
+- [x] Thêm field `costPriceAtSale` (int, nullable) vào `OrderItem` entity + `OrderItems` Drift table.
+- [x] Viết hàm dùng chung `updateWeightedAverageCost()` trong `import_receipt_repository_impl.dart`, gọi khi tạo phiếu nhập (cả product & material).
+- [x] Sửa flow tạo Order (nơi xử lý trừ kho khi lưu đơn) để snapshot `product.costPrice` hiện tại vào `OrderItem.costPriceAtSale`.
+- [x] Với sản phẩm có `isRecipeRequired = true`: giá vốn tại thời điểm bán = tổng (`recipe_item.quantity * material.costPrice hiện tại`), tính runtime lúc bán (không dùng `product.costPrice` tĩnh).
+- [x] Cập nhật `schemaVersion` theo baseline dev (bump thẳng, không cần migration incremental) — có thể xóa app/cài lại để tạo DB mới, không cần xử lý dữ liệu cũ.
+- [x] Unit test: 2 phiếu nhập giá khác nhau → verify avg cost đúng công thức; verify order snapshot đúng costPrice tại thời điểm bán.
 
-### Phase 1 — Công nợ tổng hợp (Debt Management)
-- [ ] Tạo `DebtOverviewScreen`: list khách hàng có nợ (group theo `customerName + customerPhone`), hiển thị tổng nợ, số hóa đơn nợ.
-- [ ] Query: `orders` where `remainingAmount > 0` and `orderType = 'sale'` (loại `debt_collection`), group theo khách hàng.
-- [ ] Tạo `DebtCustomerDetailScreen`: danh sách hoá đơn nợ của 1 khách + nút "Thu nợ" → tái dùng `DebtPaymentScreen`.
-- [ ] Filter/sort: theo tên khách, theo mức nợ, theo ngày phát sinh nợ cũ nhất.
-- [ ] Thêm route entry trong tab "Thêm".
-- [ ] Test: tạo đơn debt/partial → xuất hiện đúng trong overview; thu nợ hết → biến mất khỏi list.
+### Phase 1 — Công nợ tổng hợp ✅ HOÀN THÀNH
+- [x] Tạo `DebtOverviewScreen`: list khách hàng có nợ (group theo `customerName + customerPhone`), hiển thị tổng nợ, số hóa đơn nợ.
+- [x] Query: `orders` where `remainingAmount > 0` and `orderType = 'sale'` (loại `debt_collection`), group theo khách hàng.
+- [x] Tạo `DebtCustomerDetailScreen`: danh sách hoá đơn nợ của 1 khách + nút "Thu nợ" → tái dùng `DebtPaymentScreen`.
+- [x] Filter/sort: theo tên khách, theo mức nợ, theo ngày phát sinh nợ cũ nhất.
+- [x] Thêm route entry trong tab "Thêm".
+- [x] Test: tạo đơn debt/partial → xuất hiện đúng trong overview; thu nợ hết → biến mất khỏi list.
 
-### Phase 2 — Thanh toán công nợ (cải tiến, không xây mới)
-- [ ] Bổ sung entry point từ `DebtCustomerDetailScreen` vào `DebtPaymentScreen`.
-- [ ] Áp dụng thiết kế Stitch mới cho `DebtPaymentScreen` (nếu design khác UI hiện tại).
-- [ ] (Optional) Implement nút "Xem tất cả" lịch sử thu nợ toàn hệ thống (hiện đang là no-op tại `debt_payment_screen.dart` dòng ~262-265).
-- [ ] Test: thu nợ một phần nhiều lần cùng 1 hoá đơn, verify `paidAmount` cộng dồn đúng, trạng thái chuyển `partial → fully_collected`.
+### Phase 2 — Thanh toán công nợ ✅ HOÀN THÀNH
+- [x] Bổ sung entry point từ `DebtCustomerDetailScreen` vào `DebtPaymentScreen`.
+- [x] Áp dụng thiết kế Stitch mới cho `DebtPaymentScreen` (nếu design khác UI hiện tại).
+- [x] (Optional) Implement nút "Xem tất cả" lịch sử thu nợ toàn hệ thống (hiện đang là no-op tại `debt_payment_screen.dart` dòng ~262-265).
+- [x] Test: thu nợ một phần nhiều lần cùng 1 hoá đơn, verify `paidAmount` cộng dồn đúng, trạng thái chuyển `partial → fully_collected`.
 
-### Phase 3 — Báo cáo Doanh thu (không phụ thuộc Phase 0)
+### Phase 3 — Báo cáo Doanh thu 🔄 ĐANG TRIỂN KHAI
 - [ ] `ReportScreen` với filter khoảng ngày (hôm nay/tuần/tháng/tùy chọn).
 - [ ] Tổng doanh thu = sum(`totalAmount`) where `orderType='sale'` (loại debt_collection theo BRD 5.6).
-- [ ] Biểu đồ doanh thu theo ngày/tuần (kiểm tra package chart sẵn có trong `pubspec.yaml` trước khi thêm dependency mới).
+- [ ] Biểu đồ doanh thu theo ngày/tuần (sử dụng `fl_chart`).
 - [ ] Top sản phẩm bán chạy (group theo `productId`, sum `quantity`).
 - [ ] Test: verify tổng khớp với danh sách hoá đơn trong `order_history_screen`.
 

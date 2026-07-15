@@ -24,11 +24,13 @@
 - **Input UX:** Text fields chính dùng `TextCapitalization` để bàn phím đề xuất viết hoa chữ đầu.
 
 ### 2.2 POS / Order Creation
-- Tên khách (bắt buộc), SĐT (validate VN regex), địa chỉ (optional)
+- Tên khách (Tùy chọn, để trống = "Khách lẻ"), SĐT (Tùy chọn), địa chỉ (optional)
 - Chỉ hiển thị SP có `isActive=true` AND `stock>0`
 - Chặn thêm số lượng vượt tồn kho
 - Discount: VND hoặc %
 - Payment status: `Paid` / `Partial` / `Debt`
+- For "Khách lẻ" (no name), `Partial` and `Debt` payment buttons are disabled; only `Paid` is allowed. Clearing the name resets the payment status to `Paid`.
+- POS customer dialog suggests matching names from order history and auto-fills name+phone when a matching phone is entered.
 
 ### 2.3 Recipe / BOM (⚠️ CRITICAL)
 - Khi lưu order: duyệt order_items → nếu SP có recipe → tính tổng nguyên liệu cần → trừ kho
@@ -37,6 +39,13 @@
 ### 2.4 Debt Management
 - Theo dõi nợ theo bill và customer
 - Hỗ trợ trả nợ nhiều lần (1 bill có nhiều payment record)
+- **Tổng hợp Công nợ (DebtOverviewScreen):** Gộp theo `customerPhone` nếu có SĐT; nếu không có SĐT (Khách lẻ/khách vãng lai) thì gộp theo `customerName` để mỗi khách không-SĐT thành một nhóm riêng. Danh sách tự động refresh khi mở màn hình và ngay sau khi tạo đơn hàng từ POS (gọi `loadOrders()` trong `OrderDetailScreen` success callback).
+- **Chi tiết Công nợ (DebtCustomerDetailScreen):** Lọc bill chưa thanh toán theo `customerPhone` nếu có; nếu không có SĐT thì lọc theo `(customerPhone.isEmpty && customerName == _displayName)` để tránh hiển thị lẫn bill của các khách không-SĐT khác.
+- **Edit thông tin khách hàng:** Trong Chi tiết Công nợ, có nút Edit cho phép:
+  - Sửa tên khách hàng → cập nhật toàn bộ đơn hàng liên quan
+  - Sửa số điện thoại → cập nhật toàn bộ đơn hàng, chặn nếu SĐT mới đã thuộc về khách khác
+  - Thêm/sửa ghi chú riêng (địa chỉ, cách liên hệ) → lưu vào bảng `Customers` độc lập
+- **Bảng Customers:** Lưu thông tin riêng của khách hàng (name, phone, note), độc lập với Orders. Phone là unique per shop. Tuy nhiên, lưu ý: bảng này chỉ lưu khách được chỉnh sửa thủ công; gợi ý khách hàng trong POS lấy từ lịch sử đơn hàng (`Orders`), không phải từ bảng `Customers`.
 
 ### 2.5 Sync
 - SQLite primary, daily sync lên Firebase
@@ -150,6 +159,7 @@ lib/
 | `RecipeItems` | recipeId, materialId, quantity, unit |
 | `Orders` | id, shopId, customerName, customerPhone, totalAmount, discount, discountType, paymentStatus, paidAmount, remainingAmount, orderType=`sale`\|`debt_collection`, parentOrderId, paymentMethod, isSynced, note |
 | `OrderItems` | orderId, productId, quantity, unitPrice, subtotal, unit |
+| `Customers` | id, shopId, name, phone (unique per shop), note, createdAt, updatedAt |
 | `ProductGroups`, `ProductImages` | catalog phụ trợ |
 | `ImportReceipts` | id, shopId, receiptCode, supplier, note, totalAmount, status, receiptDate |
 | `ImportReceiptItems` | id, receiptId, itemId, itemType, quantity, originalQuantity, costPrice, subtotal, unit |
@@ -189,7 +199,8 @@ lib/
 ## 8. Common Pitfalls
 
 - Sau khi đổi schema Drift → **phải** chạy `build_runner`
-- DB hiện tại đã được merge baseline dev thành `schemaVersion = 1`; nếu thay đổi schema trong dev, user có thể xóa app/cài lại để tạo DB mới.
+- DB schema version hiện tại: `13` (Customers table added)
+- Nếu thay đổi schema trong dev, user có thể xóa app/cài lại để tạo DB mới.
 - Seed data đã được xóa → user bắt đầu với danh sách sản phẩm/nguyên liệu rỗng.
 - Khi thêm/sửa luồng ảnh hưởng tồn kho, phải giữ đồng bộ `inventory.quantity` và `products.stock`/`materials.stock`.
 - Khi triển khai backup, không upload DB plaintext; chỉ upload encrypted blob lên Supabase Storage.
@@ -226,4 +237,4 @@ Mở phiếu nhập → Chọn item + số lượng hủy → Trừ Inventory.qu
 
 ---
 
-**Last updated:** 2026-06-18. Updated printer configuration section.
+**Last updated:** 2026-07-10. Updated customer/debt behavior: name and phone are optional for orders, "Khách lẻ" disables debt/partial payments, debt grouping falls back to name when phone is missing, debt overview auto-refreshes on open and after new order creation, POS customer dialog supports name suggestions and phone-based auto-fill.

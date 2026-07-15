@@ -202,6 +202,17 @@ class Suppliers extends Table {
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
+/// Bảng lưu thông tin riêng của khách hàng (độc lập với đơn hàng)
+class Customers extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get shopId => integer().nullable().references(Shops, #id)();
+  TextColumn get name => text()();
+  TextColumn get phone => text()(); // unique per shopId, enforced in app logic
+  TextColumn get note => text().nullable()(); // ghi chú riêng: địa chỉ, cách liên hệ, v.v.
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+}
+
 @DriftDatabase(tables: [
   Orders,
   OrderItems,
@@ -219,12 +230,13 @@ class Suppliers extends Table {
   ImportReceiptItems,
   Suppliers,
   PrinterConfigs,
+  Customers,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(QueryExecutor e) : super(e);
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -268,6 +280,10 @@ class AppDatabase extends _$AppDatabase {
 
           // Backfill NULL values to 0
           await customStatement('UPDATE materials SET cost_price = 0 WHERE cost_price IS NULL');
+
+          if (from < 13) {
+            await migrator.createTable(customers);
+          }
         },
       );
 

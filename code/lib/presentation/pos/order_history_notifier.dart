@@ -1,22 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kiotpro_pos/domain/usecases/get_orders_usecase.dart';
 import 'package:kiotpro_pos/domain/entities/order.dart';
+import 'package:kiotpro_pos/domain/entities/customer.dart';
 import 'package:kiotpro_pos/presentation/pos/order_history_state.dart';
 
 import 'package:kiotpro_pos/domain/repositories/order_repository.dart';
+import 'package:kiotpro_pos/domain/repositories/customer_repository.dart';
 import 'package:kiotpro_pos/core/utils/invoice_utils.dart';
 
 class OrderHistoryNotifier extends StateNotifier<OrderHistoryState> {
   final GetOrdersUseCase _getOrdersUseCase;
   final OrderRepository _orderRepository;
+  final CustomerRepository _customerRepository;
   final int _shopId;
 
   OrderHistoryNotifier({
     required GetOrdersUseCase getOrdersUseCase,
     required OrderRepository orderRepository,
+    required CustomerRepository customerRepository,
     required int shopId,
   })  : _getOrdersUseCase = getOrdersUseCase,
         _orderRepository = orderRepository,
+        _customerRepository = customerRepository,
         _shopId = shopId,
         super(const OrderHistoryState()) {
     loadOrders();
@@ -125,5 +130,74 @@ class OrderHistoryNotifier extends StateNotifier<OrderHistoryState> {
         errorMessage: 'Lỗi khi thu nợ: ${e.toString()}',
       );
     }
+  }
+
+  /// Lấy thông tin khách hàng (ghi chú riêng) theo SĐT
+  Future<Customer?> getCustomerByPhone(String phone) async {
+    final result = await _customerRepository.getCustomerByPhone(_shopId, phone);
+    return result.fold((_) => null, (customer) => customer);
+  }
+
+  /// Cập nhật thông tin khách hàng:
+  /// - Kiểm tra SĐT mới có trùng với khách khác không → throw nếu trùng
+  /// - Upsert bản ghi Customer (ghi chú riêng)
+  /// - Batch update tên + SĐT trên toàn bộ đơn hàng
+  Future<void> updateCustomerInfo({
+    required String oldPhone,
+    required String newName,
+    required String newPhone,
+    String? note,
+  }) async {
+    // 1. Kiểm tra SĐT trùng
+    if (newPhone.trim() != oldPhone.trim()) {
+      final checkResult =
+          await _customerRepository.checkPhoneExistsForOtherCustomer(
+        _shopId,
+        newPhone,
+        oldPhone,
+      );
+      checkResult.fold(
+        (failure) => throw Exception(failure.message),
+        (exists) {
+          if (exists) {
+            throw Exception(
+              'Số điện thoại ${newPhone.trim()} đã thuộc về một khách hàng khác. '
+              'Vui lòng kiểm tra lại.',
+            );
+          }
+        },
+      );
+    }
+
+    // 2. Upsert Customer record (ghi chú riêng)
+    final customer = Customer(
+      id: 0,
+      shopId: _shopId,
+      name: newName.trim(),
+      phone: newPhone.trim(),
+      note: (note != null && note.trim().isEmpty) ? null : note?.trim(),
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+    final upsertResult = await _customerRepository.upsertCustomer(customer);
+    upsertResult.fold(
+      (failure) => throw Exception(failure.message),
+      (_) {},
+    );
+
+    // 3. Batch update tên + SĐT trên toàn bộ đơn hàng
+    final updateResult = await _orderRepository.updateCustomerInfoByPhone(
+      _shopId,
+      oldPhone,
+      newName.trim(),
+      newPhone.trim(),
+    );
+    updateResult.fold(
+      (failure) => throw Exception(failure.message),
+      (_) {},
+    );
+
+    // 4. Reload state
+    await loadOrders();
   }
 }

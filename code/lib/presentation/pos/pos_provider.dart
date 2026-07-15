@@ -30,6 +30,7 @@ final posStateProvider = Provider<POSState>((ref) {
 final orderHistoryNotifierProvider = StateNotifierProvider<OrderHistoryNotifier, OrderHistoryState>((ref) {
   final getOrdersUseCase = ref.watch(getOrdersUseCaseProvider);
   final orderRepository = ref.watch(orderRepositoryProvider);
+  final customerRepository = ref.watch(customerRepositoryProvider);
   final currentShop = ref.watch(authNotifierProvider).currentShop;
   
   if (currentShop == null) {
@@ -39,6 +40,7 @@ final orderHistoryNotifierProvider = StateNotifierProvider<OrderHistoryNotifier,
   return OrderHistoryNotifier(
     getOrdersUseCase: getOrdersUseCase,
     orderRepository: orderRepository,
+    customerRepository: customerRepository,
     shopId: currentShop.id,
   );
 });

@@ -247,7 +247,7 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
           ],
         ),
         bottomNavigationBar: BottomNavigationBar(
-          currentIndex: 1, // "Hóa đơn" is index 1 now (out of 4)
+          currentIndex: 1, // "Hóa đơn" is index 1 now (out of 5)
           type: BottomNavigationBarType.fixed,
           selectedItemColor: const Color(0xFF0058A7),
           unselectedItemColor: const Color(0xFF64748B),
@@ -263,6 +263,9 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
             } else if (index == 3) { // Kho
               _isPoppingWithResult = true;
               Navigator.pop(context, 3);
+            } else if (index == 4) { // Thêm
+              _isPoppingWithResult = true;
+              Navigator.pop(context, 4);
             }
           },
           items: const [
@@ -270,6 +273,7 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
             BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Hóa đơn'),
             BottomNavigationBarItem(icon: Icon(Icons.inventory_2_outlined), label: 'Sản phẩm'),
             BottomNavigationBarItem(icon: Icon(Icons.warehouse_outlined), label: 'Kho'),
+            BottomNavigationBarItem(icon: Icon(Icons.more_horiz), label: 'Thêm'),
           ],
         ),
       ),

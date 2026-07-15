@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:kiotpro_pos/presentation/pos/pos_notifier.dart';
+import 'package:kiotpro_pos/presentation/pos/pos_provider.dart';
 import 'package:kiotpro_pos/presentation/pos/pos_state.dart';
 import 'package:kiotpro_pos/presentation/pos/receipt_print_screen.dart';
 import 'package:kiotpro_pos/presentation/auth/auth_provider.dart';
@@ -378,6 +379,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                           (order) {
                             notifier.clearCart();
                             notifier.loadProducts(); // Refresh stock after deduction
+                            ref.read(orderHistoryNotifierProvider.notifier).loadOrders();
                             ref.read(authNotifierProvider.notifier).triggerAutoBackup();
                             Navigator.pop(context); // Go back to POS
                           },

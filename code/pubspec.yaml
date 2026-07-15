@@ -1,7 +1,7 @@
 name: kiotpro_pos
 description: KiotPro POS - Offline-first POS & Inventory Management System
 publish_to: 'none'
-version: 1.1.0+4
+version: 1.1.1+5
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -41,6 +41,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   google_fonts: ^6.1.0
   flutter_svg: ^2.0.9
+  fl_chart: ^0.68.0
   image_picker: ^1.0.4
   flutter_image_compress: 2.3.0
   flutter_slidable: ^4.0.3

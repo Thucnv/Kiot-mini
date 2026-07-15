@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:kiotpro_pos/presentation/auth/auth_provider.dart';
 import 'package:kiotpro_pos/presentation/printer/printer_settings_screen.dart';
 import 'package:kiotpro_pos/presentation/pos/debt_overview_screen.dart';
+import 'package:kiotpro_pos/presentation/report/report_screen.dart';
 
 class MoreScreen extends ConsumerStatefulWidget {
   const MoreScreen({super.key});
@@ -17,18 +18,10 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
   @override
   void initState() {
     super.initState();
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
   }
 
   @override
   void dispose() {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
     super.dispose();
   }
 
@@ -140,14 +133,12 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                     icon: Icons.bar_chart_outlined,
                     iconColor: const Color(0xFF10B981),
                     title: 'Báo cáo',
-                    subtitle: 'Doanh thu, Lợi nhuận, Công nợ, Kho (Coming Soon)',
+                    subtitle: 'Doanh thu, Lợi nhuận, Công nợ, Tồn kho',
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Tính năng Báo cáo đang được phát triển trong các phase tiếp theo!',
-                            style: GoogleFonts.inter(),
-                          ),
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ReportScreen(),
                         ),
                       );
                     },

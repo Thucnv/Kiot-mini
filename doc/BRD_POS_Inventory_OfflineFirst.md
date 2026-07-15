@@ -36,7 +36,7 @@
 *   **Trải nghiệm nhập liệu:** Các field text chính đề xuất viết hoa chữ đầu tiên trên bàn phím hệ điều hành để tăng tốc nhập liệu và chuẩn hóa tên.
 
 ### 2.2 Quy trình tạo Bill bán hàng
-*   **Thông tin khách hàng:** Tên (Bắt buộc), SĐT (Validate định dạng VN), Địa chỉ (Tùy chọn).
+*   **Thông tin khách hàng:** Tên (Tùy chọn, để trống = "Khách lẻ"), SĐT (Tùy chọn), Địa chỉ (Tùy chọn).
 *   **Lọc sản phẩm:** Chỉ hiển thị các sản phẩm có trạng thái "Đang bán" và **Tồn kho > 0** tại giao diện chọn món.
 *   **Line Item Logic:**
     *   Dropdown chọn sản phẩm nhanh hoặc Search theo tên/mã.
@@ -46,6 +46,9 @@
     *   `Paid`: Thu đủ tiền.
     *   `Partial`: Khách trả một phần, phần còn lại chuyển vào `Debt` (Công nợ).
     *   `Debt`: Ghi nợ 100%.
+*   **Khách lẻ không được ghi nợ:** Nếu không nhập tên khách hàng (mặc định "Khách lẻ"), 2 nút "Tạm ứng" và "Nợ" bị disable (chỉ cho phép "Đã trả"). Nếu người dùng xóa tên khách sau khi đã chọn Nợ/Tạm ứng, hệ thống tự chuyển về `Paid`.
+*   **Gợi ý khách hàng khi nhập:** Khi gõ tên, hệ thống gợi ý các khách hàng đã từng mua hàng có tên khớp (dựa trên lịch sử đơn hàng) để chọn nhanh. Khi gõ số điện thoại trùng với một khách đã có, hệ thống hiển thị tên khách đó để người dùng bấm chọn và tự động điền (autofill) cả tên và SĐT.
+*   **Không bắt buộc SĐT:** Nếu người dùng không nhập số điện thoại nhưng nhập một tên khách mới (chưa từng có), hệ thống vẫn tạo đơn hàng/khách hàng mới với tên đó, không yêu cầu SĐT.
 
 ### 2.3 Quản lý Công thức (Recipe/BOM) ⚠️ Trọng tâm
 Đây là tính năng cốt lõi để tự động hóa kho.
@@ -55,8 +58,13 @@
 ### 2.4 Quản lý Công nợ
 *   Theo dõi nợ theo từng hóa đơn và từng khách hàng.
 *   Hỗ trợ trả nợ nhiều lần cho một hóa đơn.
-*   **Tổng hợp Công nợ:** Hiển thị danh sách khách hàng đang có nợ (gộp theo tên và số điện thoại khách hàng) kèm theo tổng số tiền nợ và số lượng hóa đơn chưa thanh toán.
-*   **Chi tiết Công nợ Khách hàng:** Xem chi tiết các hóa đơn chưa thanh toán của từng khách hàng và cung cấp lối vào để thanh toán nhanh (thu nợ) cho từng hóa đơn.
+*   **Tổng hợp Công nợ:** Hiển thị danh sách khách hàng đang có nợ kèm theo tổng số tiền nợ và số lượng hóa đơn chưa thanh toán. **Quy tắc gộp nhóm:** gộp theo SĐT nếu khách có SĐT; nếu khách không có SĐT (Khách lẻ hoặc khách vãng lai), gộp theo **tên** để không ghép nhầm nhiều khách không-SĐT khác nhau vào cùng một dòng. Danh sách tự động refresh khi mở màn hình và ngay sau khi tạo đơn hàng mới từ POS (không cần restart app hay pull-to-refresh).
+*   **Chi tiết Công nợ Khách hàng:** Xem chi tiết các hóa đơn chưa thanh toán của từng khách hàng và cung cấp lối vào để thanh toán nhanh (thu nợ) cho từng hóa đơn. Lọc hóa đơn theo SĐT nếu có, hoặc theo **SĐT rỗng + tên khớp** nếu khách không có SĐT, để tránh hiển thị lẫn hóa đơn của các khách không-SĐT khác. Khi click chọn trực tiếp vào hóa đơn nợ bất kỳ, hệ thống sẽ mở ra chi tiết hóa đơn gốc (`PastOrderDetailScreen`) để hiển thị chi tiết món hàng đã bán; nút "Thu nợ" vẫn giữ nguyên chức năng chuyển tới màn hình `DebtPaymentScreen`.
+*   **Chỉnh sửa thông tin khách nợ (v2):** Trong màn hình Chi tiết Công nợ, có nút **Edit** (biểu tượng ✏️) trên AppBar cho phép:
+    *   **Sửa tên khách hàng:** Cập nhật tên → hệ thống tự động cập nhật `customerName` trên toàn bộ đơn hàng liên quan (cùng `customerPhone` và `shopId`).
+    *   **Sửa số điện thoại:** Cập nhật số điện thoại → hệ thống tự động cập nhật `customerPhone` trên toàn bộ đơn hàng. **Validation:** Chặn nếu số điện thoại mới đã thuộc về khách hàng khác trong cùng shop (hiển thị lỗi: "Số điện thoại XXX đã thuộc về một khách hàng khác. Vui lòng kiểm tra lại").
+    *   **Thêm/sửa ghi chú riêng:** Ghi chú về khách hàng (địa chỉ, cách liên hệ, v.v.) được lưu độc lập trong bảng `Customers`, không phải ghi chú đơn hàng. Ghi chú này hiển thị trong card thông tin khách hàng dưới dạng badge màu vàng.
+*   **Bảng Customers mới:** Bảng riêng để lưu thông tin khách hàng (`id`, `shopId`, `name`, `phone`, `note`, `createdAt`, `updatedAt`). Số điện thoại là **unique per shop**. Khi edit thông tin khách, hệ thống thực hiện **upsert** (insert nếu chưa có, update nếu đã có).
 
 ### 2.5 Đồng bộ dữ liệu (Sync)
 *   Sử dụng SQLite/Room làm Primary DB.
@@ -166,8 +174,8 @@ graph TD
 ### 4.1 Form Tạo Bill (Order Form)
 | Field | Type | Required | Validate | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| Customer Name | Text | Yes | Min 2 chars | Tên khách để theo dõi nợ |
-| Phone Number | Number | Yes | Regex VN Phone | Số điện thoại khách hàng |
+| Customer Name | Text | No | - | Tên khách để theo dõi nợ. Để trống = "Khách lẻ" (chỉ được "Đã trả") |
+| Phone Number | Number | No | - | Số điện thoại khách hàng (tùy chọn). Dùng để gộp nhóm công nợ và gợi ý khách |
 | Product Selection | Grid/Search | Yes | isActive = true | Chỉ hiện SP đang bán |
 | Quantity | Number | Yes | > 0 | Mặc định là 1 |
 | Unit Price | Number | Yes | >= 0 | Lấy từ giá bán mặc định |
@@ -251,10 +259,10 @@ function processOrder(orderItems) {
 *   Mọi thao tác tạo/hủy phiếu nhập phải cập nhật đồng thời `inventory.quantity` và field `stock` tương ứng.
 *   Không cho chỉnh tồn kho trực tiếp khi edit sản phẩm; tồn kho phải đi qua luồng nhập kho/hủy nhập kho.
 
-### 5.8 Logic Database Baseline
-*   Trong giai đoạn dev hiện tại, schema DB được merge thành baseline `schemaVersion = 1` (sau đó nâng cấp trực tiếp lên các phiên bản cao hơn trong quá trình phát triển).
-*   Không giữ migration incremental cũ (`from < 2`, `from < 3`, ...).
-*   Khi thay đổi schema trong dev, người dùng có thể xóa app/cài lại để tạo DB mới theo schema hiện tại.
+### 5.8 Logic Database Baseline & Self-Healing Migration
+*   Trong giai đoạn dev hiện tại, schema DB được nâng cấp dần qua các phiên bản và áp dụng phiên bản `schemaVersion = 13` làm mốc mới nhất (thêm bảng `customers`).
+*   Không giữ hoàn toàn các di trú incremental cũ, thay vào đó áp dụng cơ chế **Di trú tự vá lỗi (Self-Healing Migration)** sử dụng truy vấn `PRAGMA table_info` để kiểm tra động các cột nghiệp vụ mới (`cost_price` trên bảng `materials` và `cost_price_at_sale` trên bảng `order_items`). 
+*   Nếu các cột này chưa tồn tại trong SQLite, hệ thống tự động thêm cột. Đồng thời, chạy câu lệnh SQL để cập nhật toàn bộ giá trị `NULL` thành `0` cho các nguyên liệu cũ, giải quyết triệt để lỗi `Null check operator` khi ứng dụng truy xuất dữ liệu từ các dòng cũ trên thiết bị/emulator đang cài đặt phiên bản trước.
 
 ### 5.9 Logic Tính Giá vốn bình quan gia quyền (Weighted Average Cost - WAC)
 *   **Mục đích:** Đảm bảo số liệu lợi nhuận lịch sử luôn chính xác, không bị ảnh hưởng bởi việc thay đổi đơn giá nhập kho sau này.
@@ -280,8 +288,9 @@ function processOrder(orderItems) {
 | **recipes** | id, product_id, description | Đầu bảng công thức |
 | **recipe_items** | id, recipe_id, material_id, quantity | Chi tiết nguyên liệu trong công thức |
 | **inventory** | id, item_id, type (material/product), quantity | Bảng tồn kho thực tế |
-| **orders** | id, customer_name, total_amount, status, orderType | Thêm loại đơn (sale/debt_collection) |
+| **orders** | id, customer_name, customer_phone, total_amount, status, orderType | Thêm loại đơn (sale/debt_collection) |
 | **order_items** | id, order_id, product_id, qty, price, subtotal, costPriceAtSale | Chi tiết món trong đơn, thêm giá vốn snapshot lúc bán |
+| **customers** | id, shopId, name, phone, note, createdAt, updatedAt | Bảng thông tin khách hàng độc lập; dùng cho ghi chú khách và edit tên/SĐT trong công nợ; phone unique per shop |
 | **payments** | id, order_id, amount_paid, payment_date | Lịch sử trả tiền (cho cả nợ) |
 | **stock_in** | id, item_id, qty, cost_price, supplier, date | Nhật ký nhập kho |
 | **import_receipts** | id, shopId, receiptCode, supplier, note, totalAmount, status, receiptDate | Phiếu nhập kho |

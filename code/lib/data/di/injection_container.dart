@@ -1,8 +1,10 @@
 import 'package:kiotpro_pos/data/datasources/local/database_provider.dart';
+import 'package:kiotpro_pos/data/repositories/customer_repository_impl.dart';
 import 'package:kiotpro_pos/data/repositories/import_receipt_repository_impl.dart';
 import 'package:kiotpro_pos/data/repositories/order_repository_impl.dart';
 import 'package:kiotpro_pos/data/repositories/product_repository_impl.dart';
 import 'package:kiotpro_pos/data/repositories/recipe_repository_impl.dart';
+import 'package:kiotpro_pos/domain/repositories/customer_repository.dart';
 import 'package:kiotpro_pos/domain/repositories/import_receipt_repository.dart';
 import 'package:kiotpro_pos/domain/repositories/order_repository.dart';
 import 'package:kiotpro_pos/domain/repositories/product_repository.dart';
@@ -11,11 +13,18 @@ import 'package:kiotpro_pos/domain/usecases/get_products_usecase.dart';
 import 'package:kiotpro_pos/domain/usecases/process_order_with_recipe_usecase.dart';
 import 'package:kiotpro_pos/domain/usecases/deduct_inventory_usecase.dart';
 import 'package:kiotpro_pos/domain/usecases/get_orders_usecase.dart';
+import 'package:kiotpro_pos/domain/usecases/get_orders_for_report_usecase.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'injection_container.g.dart';
 
 // Repository Providers
+@riverpod
+CustomerRepository customerRepository(CustomerRepositoryRef ref) {
+  final database = ref.watch(appDatabaseProvider);
+  return CustomerRepositoryImpl(database: database);
+}
+
 @riverpod
 OrderRepository orderRepository(OrderRepositoryRef ref) {
   final database = ref.watch(appDatabaseProvider);
@@ -71,4 +80,10 @@ ProcessOrderWithRecipeUseCase processOrderWithRecipeUseCase(ProcessOrderWithReci
     orderRepository: orderRepository,
     deductInventoryUseCase: deductInventoryUseCase,
   );
+}
+
+@riverpod
+GetOrdersForReportUseCase getOrdersForReportUseCase(GetOrdersForReportUseCaseRef ref) {
+  final orderRepository = ref.watch(orderRepositoryProvider);
+  return GetOrdersForReportUseCase(orderRepository);
 }

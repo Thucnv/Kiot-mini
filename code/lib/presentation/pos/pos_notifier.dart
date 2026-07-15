@@ -58,6 +58,9 @@ class POSNotifier extends StateNotifier<POSState> {
 
   void setCustomerName(String name) {
     state = state.copyWith(customerName: name);
+    if (name.trim().isEmpty && state.paymentStatus != 'paid') {
+      setPaymentStatus('paid');
+    }
   }
 
   void setCustomerPhone(String phone) {

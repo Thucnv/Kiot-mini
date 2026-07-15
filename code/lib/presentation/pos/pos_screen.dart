@@ -12,6 +12,7 @@ import 'package:kiotpro_pos/presentation/pos/pos_provider.dart';
 import 'package:kiotpro_pos/presentation/pos/pos_state.dart';
 import 'package:kiotpro_pos/presentation/pos/order_detail_screen.dart';
 import 'package:kiotpro_pos/presentation/pos/order_history_screen.dart';
+import 'package:kiotpro_pos/domain/entities/order.dart';
 import 'package:kiotpro_pos/presentation/profile/profile_screen.dart';
 import 'package:kiotpro_pos/presentation/product_group/product_group_management_screen.dart';
 import 'package:kiotpro_pos/presentation/product_group/product_group_provider.dart';
@@ -75,8 +76,8 @@ class _POSScreenState extends ConsumerState<POSScreen> {
   }
 
   void _setOrientationForTab(int tab) {
-    if (tab == 2 || tab == 3) {
-      // Products / Inventory tab - portrait
+    if (tab == 2 || tab == 3 || tab == 4) {
+      // Products / Inventory / More tab - portrait
       SystemChrome.setPreferredOrientations([
         DeviceOrientation.portraitUp,
         DeviceOrientation.portraitDown,
@@ -959,84 +960,187 @@ class _POSScreenState extends ConsumerState<POSScreen> {
     _customerNameController.text = state.customerName;
     _customerPhoneController.text = state.customerPhone;
 
+    // Danh sách khách hàng đã có, lấy từ lịch sử đơn hàng để gợi ý.
+    final knownOrders = ref.read(orderHistoryNotifierProvider).orders;
+    final Map<String, Order> byPhone = {};
+    final Map<String, Order> byName = {};
+    for (final o in knownOrders) {
+      final phone = o.customerPhone.trim();
+      final name = o.customerName.trim();
+      if (phone.isNotEmpty && !byPhone.containsKey(phone)) {
+        byPhone[phone] = o;
+      }
+      if (name.isNotEmpty && name != 'Khách lẻ' && !byName.containsKey(name)) {
+        byName[name] = o;
+      }
+    }
+
+    List<Order> nameSuggestions = [];
+    Order? phoneMatch;
+
     showDialog(
       context: context,
-      builder: (dialogContext) => GestureDetector(
-        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-        behavior: HitTestBehavior.translucent,
-        child: Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          insetPadding: const EdgeInsets.symmetric(horizontal: 80, vertical: 24),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Thông tin khách hàng',
-                  style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _customerNameController,
-                  autofocus: true,
-                  decoration: InputDecoration(
-                    labelText: 'Tên khách hàng',
-                    hintText: 'Để trống = Khách lẻ',
-                    hintStyle: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B)),
-                    prefixIcon: const Icon(Icons.person, size: 20),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  ),
-                  style: GoogleFonts.inter(fontSize: 14),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _customerPhoneController,
-                  keyboardType: TextInputType.phone,
-                  decoration: InputDecoration(
-                    labelText: 'Số điện thoại',
-                    hintText: 'VD: 0901234567',
-                    hintStyle: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B)),
-                    prefixIcon: const Icon(Icons.phone, size: 20),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  ),
-                  style: GoogleFonts.inter(fontSize: 14),
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      child: Text('Hủy', style: GoogleFonts.inter(color: const Color(0xFF717784))),
-                    ),
-                    const SizedBox(width: 8),
-                    ElevatedButton(
-                      onPressed: () {
-                        notifier.setCustomerName(_customerNameController.text.trim());
-                        notifier.setCustomerPhone(_customerPhoneController.text.trim());
-                        Navigator.pop(dialogContext);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0070D2),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (ctx, setDialogState) {
+          void onNameChanged(String text) {
+            final query = text.trim().toLowerCase();
+            setDialogState(() {
+              if (query.isEmpty) {
+                nameSuggestions = [];
+              } else {
+                nameSuggestions = byName.values
+                    .where((o) => o.customerName.toLowerCase().contains(query))
+                    .take(5)
+                    .toList();
+              }
+            });
+          }
+
+          void onPhoneChanged(String text) {
+            final phone = text.trim();
+            setDialogState(() {
+              phoneMatch = phone.isNotEmpty ? byPhone[phone] : null;
+            });
+          }
+
+          void selectSuggestion(Order o) {
+            _customerNameController.text = o.customerName;
+            _customerPhoneController.text = o.customerPhone;
+            setDialogState(() {
+              nameSuggestions = [];
+              phoneMatch = null;
+            });
+          }
+
+          return GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            behavior: HitTestBehavior.translucent,
+            child: Dialog(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              insetPadding: const EdgeInsets.symmetric(horizontal: 80, vertical: 24),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Thông tin khách hàng',
+                        style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
-                      child: Text('Lưu', style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
-                    ),
-                  ],
+                      const SizedBox(height: 16),
+                      TextField(
+                        controller: _customerNameController,
+                        autofocus: true,
+                        onChanged: onNameChanged,
+                        decoration: InputDecoration(
+                          labelText: 'Tên khách hàng',
+                          hintText: 'Để trống = Khách lẻ',
+                          hintStyle: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B)),
+                          prefixIcon: const Icon(Icons.person, size: 20),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                        ),
+                        style: GoogleFonts.inter(fontSize: 14),
+                      ),
+                      if (nameSuggestions.isNotEmpty)
+                        Container(
+                          margin: const EdgeInsets.only(top: 4),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: const Color(0xFFC1C6D5)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: nameSuggestions.map((o) {
+                              return ListTile(
+                                dense: true,
+                                leading: const Icon(Icons.person_outline, size: 18),
+                                title: Text(o.customerName, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600)),
+                                subtitle: o.customerPhone.trim().isNotEmpty
+                                    ? Text(o.customerPhone, style: GoogleFonts.inter(fontSize: 12))
+                                    : null,
+                                onTap: () => selectSuggestion(o),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _customerPhoneController,
+                        keyboardType: TextInputType.phone,
+                        onChanged: onPhoneChanged,
+                        decoration: InputDecoration(
+                          labelText: 'Số điện thoại',
+                          hintText: 'VD: 0901234567',
+                          hintStyle: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B)),
+                          prefixIcon: const Icon(Icons.phone, size: 20),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                        ),
+                        style: GoogleFonts.inter(fontSize: 14),
+                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      ),
+                      if (phoneMatch != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: GestureDetector(
+                            onTap: () => selectSuggestion(phoneMatch!),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFEFF4FF),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: const Color(0xFFDCE9FF)),
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.info_outline, size: 16, color: Color(0xFF0058A7)),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      'SĐT đã có khách: ${phoneMatch!.customerName}. Bấm để chọn.',
+                                      style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF0058A7)),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            child: Text('Hủy', style: GoogleFonts.inter(color: const Color(0xFF717784))),
+                          ),
+                          const SizedBox(width: 8),
+                          ElevatedButton(
+                            onPressed: () {
+                              notifier.setCustomerName(_customerNameController.text.trim());
+                              notifier.setCustomerPhone(_customerPhoneController.text.trim());
+                              Navigator.pop(dialogContext);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF0070D2),
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            ),
+                            child: Text('Lưu', style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
-    ),
     );
   }
 
@@ -1662,6 +1766,7 @@ class _POSScreenState extends ConsumerState<POSScreen> {
   }
 
   Widget _buildPaymentStatus(POSState state, POSNotifier notifier) {
+    final hasCustomer = state.customerName.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1682,38 +1787,51 @@ class _POSScreenState extends ConsumerState<POSScreen> {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _buildPaymentButton('Tạm ứng', 'partial', state, notifier),
+              child: _buildPaymentButton('Tạm ứng', 'partial', state, notifier, enabled: hasCustomer),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _buildPaymentButton('Nợ', 'debt', state, notifier),
+              child: _buildPaymentButton('Nợ', 'debt', state, notifier, enabled: hasCustomer),
             ),
           ],
         ),
+        if (!hasCustomer)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              'Khách lẻ không được ghi nợ/tạm ứng. Vui lòng nhập tên khách hàng.',
+              style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFFDC2626)),
+            ),
+          ),
       ],
     );
   }
 
-  Widget _buildPaymentButton(String label, String value, POSState state, POSNotifier notifier) {
+  Widget _buildPaymentButton(String label, String value, POSState state, POSNotifier notifier, {bool enabled = true}) {
     final isSelected = state.paymentStatus == value;
     return GestureDetector(
-      onTap: () => notifier.setPaymentStatus(value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF0070D2) : Colors.white,
-          border: Border.all(
-            color: isSelected ? const Color(0xFF0070D2) : const Color(0xFFC1C6D5),
+      onTap: enabled
+          ? () => notifier.setPaymentStatus(value)
+          : null,
+      child: Opacity(
+        opacity: enabled ? 1.0 : 0.4,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: isSelected ? const Color(0xFF0070D2) : Colors.white,
+            border: Border.all(
+              color: isSelected ? const Color(0xFF0070D2) : const Color(0xFFC1C6D5),
+            ),
+            borderRadius: BorderRadius.circular(12),
           ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: isSelected ? Colors.white : const Color(0xFF717784),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: isSelected ? Colors.white : const Color(0xFF717784),
+            ),
           ),
         ),
       ),

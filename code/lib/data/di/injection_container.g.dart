@@ -6,6 +6,23 @@ part of 'injection_container.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+String _$customerRepositoryHash() =>
+    r'2668290b50706b7728a43a555afcb78edd66a126';
+
+/// See also [customerRepository].
+@ProviderFor(customerRepository)
+final customerRepositoryProvider =
+    AutoDisposeProvider<CustomerRepository>.internal(
+  customerRepository,
+  name: r'customerRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$customerRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef CustomerRepositoryRef = AutoDisposeProviderRef<CustomerRepository>;
 String _$orderRepositoryHash() => r'97a8de5f435bfdea0986a17aa284135266de278c';
 
 /// See also [orderRepository].
@@ -138,5 +155,23 @@ final processOrderWithRecipeUseCaseProvider =
 
 typedef ProcessOrderWithRecipeUseCaseRef
     = AutoDisposeProviderRef<ProcessOrderWithRecipeUseCase>;
+String _$getOrdersForReportUseCaseHash() =>
+    r'f0620df70226e2b20ff17108ffb55871e7627012';
+
+/// See also [getOrdersForReportUseCase].
+@ProviderFor(getOrdersForReportUseCase)
+final getOrdersForReportUseCaseProvider =
+    AutoDisposeProvider<GetOrdersForReportUseCase>.internal(
+  getOrdersForReportUseCase,
+  name: r'getOrdersForReportUseCaseProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$getOrdersForReportUseCaseHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef GetOrdersForReportUseCaseRef
+    = AutoDisposeProviderRef<GetOrdersForReportUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

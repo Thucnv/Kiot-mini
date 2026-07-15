@@ -525,6 +525,83 @@ class OrderRepositoryImpl implements OrderRepository {
     }
   }
 
+  @override
+  Future<Either<Failure, List<Order>>> getOrdersForReport(int shopId, {DateTime? from, DateTime? to}) async {
+    try {
+      final query = database.select(database.orders)
+        ..where((tbl) => tbl.orderType.equals('sale'));
+      if (shopId > 0) {
+        query.where((tbl) => tbl.shopId.equals(shopId));
+      }
+      if (from != null) {
+        query.where((tbl) => tbl.createdAt.isBiggerOrEqualValue(from));
+      }
+      if (to != null) {
+        // to cuối ngày (23:59:59)
+        final toEndOfDay = DateTime(to.year, to.month, to.day, 23, 59, 59);
+        query.where((tbl) => tbl.createdAt.isSmallerOrEqualValue(toEndOfDay));
+      }
+
+      final ordersQuery = await query.get();
+
+      final orders = <Order>[];
+      for (final orderData in ordersQuery) {
+        final itemsQuery = await (database.select(database.orderItems)
+          ..where((tbl) => tbl.orderId.equals(orderData.id)))
+          .get();
+
+        final items = <OrderItem>[];
+        for (final item in itemsQuery) {
+          final productQuery = await (database.select(database.products)
+            ..where((tbl) => tbl.id.equals(item.productId)))
+            .getSingleOrNull();
+
+          items.add(OrderItem(
+            id: item.id,
+            orderId: item.orderId,
+            productId: item.productId,
+            productName: productQuery?.name ?? 'Sản phẩm đã xóa',
+            productSku: productQuery?.sku ?? '',
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            subtotal: item.subtotal,
+            unit: item.unit,
+            createdAt: item.createdAt,
+            costPriceAtSale: item.costPriceAtSale,
+          ));
+        }
+
+        orders.add(Order(
+          id: orderData.id,
+          shopId: orderData.shopId ?? 0,
+          customerName: orderData.customerName,
+          customerPhone: orderData.customerPhone,
+          customerAddress: orderData.customerAddress,
+          note: orderData.note,
+          totalAmount: orderData.totalAmount,
+          discount: orderData.discount,
+          discountType: orderData.discountType,
+          discountValue: orderData.discountValue,
+          paymentStatus: orderData.paymentStatus,
+          paidAmount: orderData.paidAmount,
+          remainingAmount: orderData.remainingAmount,
+          createdAt: orderData.createdAt,
+          updatedAt: orderData.updatedAt,
+          isSynced: orderData.isSynced,
+          items: items,
+          orderType: orderData.orderType,
+          parentOrderId: orderData.parentOrderId,
+          paymentMethod: orderData.paymentMethod,
+          paymentHistory: const [],
+        ));
+      }
+
+      return Either.right(orders);
+    } catch (e) {
+      return Either.left(DatabaseFailure('Failed to get orders for report: ${e.toString()}'));
+    }
+  }
+
   Future<int> _calculateCostPriceAtSale(int productId) async {
     final product = await (database.select(database.products)
           ..where((tbl) => tbl.id.equals(productId)))
@@ -554,5 +631,31 @@ class OrderRepositoryImpl implements OrderRepository {
     }
     
     return product.costPrice;
+  }
+
+  @override
+  Future<Either<Failure, Unit>> updateCustomerInfoByPhone(
+    int shopId,
+    String oldPhone,
+    String newName,
+    String newPhone,
+  ) async {
+    try {
+      await database.transaction(() async {
+        await (database.update(database.orders)
+              ..where((tbl) =>
+                  tbl.customerPhone.equals(oldPhone.trim()) &
+                  tbl.shopId.equals(shopId)))
+            .write(OrdersCompanion(
+          customerName: Value(newName),
+          customerPhone: Value(newPhone.trim()),
+          updatedAt: Value(DateTime.now()),
+        ));
+      });
+      return Either.right(unit);
+    } catch (e) {
+      return Either.left(
+          DatabaseFailure('Failed to update customer info: ${e.toString()}'));
+    }
   }
 }

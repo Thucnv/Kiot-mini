@@ -35,6 +35,16 @@ class _DebtOverviewScreenState extends ConsumerState<DebtOverviewScreen> {
   String _sortBy = 'debt_desc'; // debt_desc, debt_asc, name_asc
 
   @override
+  void initState() {
+    super.initState();
+    // Auto refresh orders when entering the screen, so newly created debts
+    // (from POS checkout) or debt collections made elsewhere show up immediately.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(orderHistoryNotifierProvider.notifier).loadOrders();
+    });
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
@@ -48,22 +58,25 @@ class _DebtOverviewScreenState extends ConsumerState<DebtOverviewScreen> {
     // 1. Filter orders: remainingAmount > 0 and orderType is sale (avoid debt_collection duplication)
     final debtOrders = orders.where((o) => o.remainingAmount > 0 && o.orderType == 'sale').toList();
 
-    // 2. Group by phone (or phone + name if phone is empty, but phone is required by form validation in BRD)
+    // 2. Group by phone. Customers without phone (Khách lẻ or walk-in customers
+    // with no phone) are grouped by name instead, so distinct no-phone
+    // customers are NOT merged together.
     final Map<String, List<Order>> grouped = {};
     for (final order in debtOrders) {
-      final key = order.customerPhone.trim();
+      final phone = order.customerPhone.trim();
+      final key = phone.isNotEmpty ? phone : 'name:${order.customerName.trim()}';
       grouped.putIfAbsent(key, () => []).add(order);
     }
 
     // 3. Convert to DebtCustomer
     final List<DebtCustomer> customers = [];
-    grouped.forEach((phone, customerOrders) {
+    grouped.forEach((key, customerOrders) {
       final firstOrder = customerOrders.first;
       final totalDebt = customerOrders.fold<int>(0, (sum, o) => sum + o.remainingAmount);
       customers.add(
         DebtCustomer(
           name: firstOrder.customerName,
-          phone: phone,
+          phone: firstOrder.customerPhone.trim(),
           totalDebt: totalDebt,
           unpaidInvoiceCount: customerOrders.length,
           orders: customerOrders,
