@@ -5,3 +5,4 @@
 build/
 *.log
 code/mcp_config.json
+code/release/
