@@ -25,7 +25,7 @@ class Order with _$Order {
     required List<OrderItem> items,
     @Default('sale') String orderType, // 'sale' or 'debt_collection'
     int? parentOrderId,
-    @Default('Tiền mặt') String paymentMethod,
+    @Default('cash') String paymentMethod, // stored code: cash | transfer | card
     @Default([]) List<PaymentRecord> paymentHistory,
   }) = _Order;
 

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:kiotpro_pos/core/theme/app_theme.dart';
 import 'package:kiotpro_pos/presentation/pos/pos_screen.dart';
 import 'package:kiotpro_pos/presentation/auth/auth_provider.dart';
 import 'package:kiotpro_pos/presentation/auth/login_screen.dart';
@@ -13,7 +14,8 @@ void main() async {
   await Firebase.initializeApp();
   await Supabase.initialize(
     url: 'https://yajidclwujxjckzedwlf.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlhamlkY2x3dWp4amNremVkd2xmIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTM0MjAxMiwiZXhwIjoyMDk0OTE4MDEyfQ.F1k_GNdY-mly9WIPZGlHngNf50ZQ3TIA1IYlv1FDauw',
+    // [SECURITY] Use public anon key only. Never use service_role key in client code.
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlhamlkY2x3dWp4amNremVkd2xmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzNDIwMTIsImV4cCI6MjA5NDkxODAxMn0.9rrRQnahU72aYhIdehpxrJ1pIH7pZNfP30HSvr8G4n0',
   );
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.landscapeLeft,
@@ -45,14 +47,7 @@ class KiotProPOSApp extends ConsumerWidget {
     return MaterialApp(
       title: 'KiotPro POS',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0070D2),
-          brightness: Brightness.light,
-        ),
-        fontFamily: 'Inter',
-      ),
+      theme: AppTheme.light,
       builder: (context, child) {
         return GestureDetector(
           behavior: HitTestBehavior.translucent,

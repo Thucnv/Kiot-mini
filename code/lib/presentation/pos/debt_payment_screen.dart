@@ -18,7 +18,7 @@ class DebtPaymentScreen extends ConsumerStatefulWidget {
 
 class _DebtPaymentScreenState extends ConsumerState<DebtPaymentScreen> {
   final TextEditingController _amountController = TextEditingController();
-  String _paymentMethod = 'Tiền mặt';
+  String _paymentMethod = 'cash'; // stored code, not display label
 
   @override
   void initState() {
@@ -187,8 +187,8 @@ class _DebtPaymentScreenState extends ConsumerState<DebtPaymentScreen> {
                           ),
                           child: Row(
                             children: [
-                              Expanded(child: _buildPaymentMethodTab('Tiền mặt', Icons.payments)),
-                              Expanded(child: _buildPaymentMethodTab('Chuyển khoản', Icons.account_balance)),
+                              Expanded(child: _buildPaymentMethodTab('Tiền mặt', Icons.payments, 'cash')),
+                              Expanded(child: _buildPaymentMethodTab('Chuyển khoản', Icons.account_balance, 'transfer')),
                             ],
                           ),
                         ),
@@ -280,10 +280,10 @@ class _DebtPaymentScreenState extends ConsumerState<DebtPaymentScreen> {
     );
   }
 
-  Widget _buildPaymentMethodTab(String label, IconData icon) {
-    final isSelected = _paymentMethod == label;
+  Widget _buildPaymentMethodTab(String label, IconData icon, String code) {
+    final isSelected = _paymentMethod == code;
     return GestureDetector(
-      onTap: () => setState(() => _paymentMethod = label),
+      onTap: () => setState(() => _paymentMethod = code),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(

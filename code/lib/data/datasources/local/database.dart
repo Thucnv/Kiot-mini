@@ -37,7 +37,7 @@ class Orders extends Table {
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
   TextColumn get orderType => text().withDefault(const Constant('sale'))(); // sale, debt_collection
   IntColumn get parentOrderId => integer().nullable()();
-  TextColumn get paymentMethod => text().withDefault(const Constant('Tiền mặt'))();
+  TextColumn get paymentMethod => text().withDefault(const Constant('cash'))(); // cash, transfer, card
 }
 
 class Inventory extends Table {
@@ -265,21 +265,16 @@ class AppDatabase extends _$AppDatabase {
           if (from < 9) {
             await migrator.addColumn(printerConfigs, printerConfigs.useVietnamese);
           }
-          // For version 10 & 11, check schema dynamically to heal database
-          final materialsColumns = await customSelect("PRAGMA table_info(materials)").get();
-          final hasCostPrice = materialsColumns.any((row) => row.read<String>('name') == 'cost_price');
-          if (!hasCostPrice) {
+          // v10: add costPrice to materials table
+          if (from < 10) {
             await migrator.addColumn(materials, materials.costPrice);
+            // Backfill NULL values to 0 immediately after column is added
+            await customStatement('UPDATE materials SET cost_price = 0 WHERE cost_price IS NULL');
           }
-
-          final orderItemsColumns = await customSelect("PRAGMA table_info(order_items)").get();
-          final hasCostPriceAtSale = orderItemsColumns.any((row) => row.read<String>('name') == 'cost_price_at_sale');
-          if (!hasCostPriceAtSale) {
+          // v11: add costPriceAtSale to order_items table
+          if (from < 11) {
             await migrator.addColumn(orderItems, orderItems.costPriceAtSale);
           }
-
-          // Backfill NULL values to 0
-          await customStatement('UPDATE materials SET cost_price = 0 WHERE cost_price IS NULL');
 
           if (from < 13) {
             await migrator.createTable(customers);
